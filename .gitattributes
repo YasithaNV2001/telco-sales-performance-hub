@@ -1,0 +1,12 @@
+# Store text files with LF line endings in Git; Git converts them for Windows on checkout
+* text=auto
+
+# Binary files: no line-ending changes, no text diffs
+*.pbix    binary
+*.xlsx    binary
+*.parquet binary
+*.png     binary
+*.jpg     binary
+*.gif     binary
+*.mp4     binary
+*.pdf     binary
