@@ -1,0 +1,4 @@
+campaign_id,campaign_name,product_code,start_date,end_date,discount_pct,offer_description
+CMP01,Mobile Fleet Offer,CMOB,2025-05-01,2025-06-30,10,10% off the per-connection fee for new mobile fleets
+CMP02,Business TV Season,BTV,2025-11-01,2025-12-31,15,15% off the monthly fee for new Business TV lines
+CMP03,Fibre Upgrade,BFIB,2026-09-01,2026-10-31,20,20% off Business Fibre for new lines and upgrades from wireless broadband

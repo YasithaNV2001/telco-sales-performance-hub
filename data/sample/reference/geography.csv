@@ -1,0 +1,26 @@
+district_code,district_name,province_code,province_name
+CMB,Colombo,WP,Western
+GMP,Gampaha,WP,Western
+KLT,Kalutara,WP,Western
+KDY,Kandy,CP,Central
+MTL,Matale,CP,Central
+NEL,Nuwara Eliya,CP,Central
+GLL,Galle,SP,Southern
+MTR,Matara,SP,Southern
+HBT,Hambantota,SP,Southern
+JFN,Jaffna,NP,Northern
+KLN,Kilinochchi,NP,Northern
+MNR,Mannar,NP,Northern
+VVN,Vavuniya,NP,Northern
+MLV,Mullaitivu,NP,Northern
+BTC,Batticaloa,EP,Eastern
+AMP,Ampara,EP,Eastern
+TRC,Trincomalee,EP,Eastern
+KRN,Kurunegala,NWP,North Western
+PTM,Puttalam,NWP,North Western
+ANP,Anuradhapura,NCP,North Central
+PLN,Polonnaruwa,NCP,North Central
+BDL,Badulla,UP,Uva
+MNG,Monaragala,UP,Uva
+RTP,Ratnapura,SGP,Sabaragamuwa
+KGL,Kegalle,SGP,Sabaragamuwa
