@@ -13,11 +13,11 @@ All data in this project is simulated. The Python package in `generator/` produc
 | `campaigns.csv` | reference | a sales promotion | `campaign_id` | 3 |
 | `customers.csv` | monthly | a business account | `customer_id` | 15,000 |
 | `subscriptions.csv` | monthly | one product held by one customer | `subscription_id` | 32,000 |
-| `sales_orders.csv` | monthly | a new activation or an upgrade | `order_id` | 14,000 |
+| `sales_orders.csv` | monthly | a new activation or an upgrade | `order_id` | 12,500 |
 | `targets.csv` | monthly | an account manager's target for one product in one month | `target_month` + `account_manager_id` + `product_code` | 5,760 |
 | `invoices.csv` | monthly | one month's bill for one subscription | `invoice_id` | 550,000 |
 | `payments.csv` | monthly | a payment against an invoice | `payment_id` | 530,000 |
-| `disconnections.csv` | monthly | a lost subscription, with its reason | `disconnection_id` | 6,500 |
+| `disconnections.csv` | monthly | a lost subscription, with its reason | `disconnection_id` | 6,000 |
 | `support_tickets.csv` | monthly | a fault report or request from a customer | `ticket_id` | 60,000 |
 
 Exact row counts for every file are written to `data/raw/manifest.json` on each run.

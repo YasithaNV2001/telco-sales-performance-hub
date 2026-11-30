@@ -157,6 +157,7 @@ class Campaign:
     end: date
     discount_pct: int
     description: str
+    includes_upgrades: bool = False  # whether upgrade orders also get the discount
 
 
 CAMPAIGNS: tuple[Campaign, ...] = (
@@ -171,5 +172,143 @@ CAMPAIGNS: tuple[Campaign, ...] = (
     Campaign(
         "CMP03", "Fibre Upgrade", "BFIB", date(2026, 9, 1), date(2026, 10, 31), 20,
         "20% off Business Fibre for new lines and upgrades from wireless broadband",
+        includes_upgrades=True,
     ),
 )
+
+# How much a running campaign lifts sales of its product (1.0 = no effect).
+CAMPAIGN_SALES_LIFT = {"CMP01": 1.10, "CMP02": 1.12, "CMP03": 1.15}
+# How much a campaign lifts wireless-to-fibre upgrades; none by default.
+CAMPAIGN_UPGRADE_LIFT: dict[str, float] = {}
+
+# ---------------------------------------------------------------------------
+# Monthly simulation: demand and sales
+# ---------------------------------------------------------------------------
+
+YEARLY_GROWTH = 0.08
+# Demand by calendar month: peaks in March (financial year end) and December,
+# a dip in April (New Year holidays).
+SEASONALITY = {
+    1: 1.00, 2: 0.95, 3: 1.20, 4: 0.75, 5: 0.95, 6: 1.00,
+    7: 1.00, 8: 1.00, 9: 1.00, 10: 1.05, 11: 1.05, 12: 1.15,
+}
+
+NEW_CUSTOMERS_PER_MONTH = 170  # in an average month of the first year
+
+# Products a new customer signs up for on day one (same keys as OPENING_HOLDINGS).
+NEW_CUSTOMER_HOLDINGS = {
+    "Micro": {"broadband": 0.95, "fibre_share": 0.45, "BTV": 0.10, "CMOB": 0.15},
+    "SME": {"broadband": 0.95, "fibre_share": 0.65, "BTV": 0.15, "CMOB": 0.30},
+    "Corporate": {"broadband": 0.95, "fibre_share": 0.90, "BTV": 0.20, "CMOB": 0.60},
+}
+
+# Monthly chance that an existing customer adds a product they do not hold yet.
+CROSS_SELL_RATE = {"broadband": 0.020, "BTV": 0.014, "CMOB": 0.016}
+# Monthly chance that a wireless broadband line is upgraded to fibre.
+UPGRADE_RATE = 0.004
+
+# ---------------------------------------------------------------------------
+# Monthly simulation: churn
+# ---------------------------------------------------------------------------
+
+# Monthly chance of disconnection before the multipliers below.
+BASE_CHURN = {"BFIB": 0.005, "BWBB": 0.009, "BTV": 0.0075, "CMOB": 0.005}
+CONTRACT_CHURN = {0: 1.6, 12: 0.8, 24: 0.5}
+SEGMENT_CHURN = {"Micro": 1.4, "SME": 0.9, "Corporate": 0.5}
+
+TICKET_MEMORY_MONTHS = 3  # tickets in this many past months raise churn
+TICKET_CHURN_LIFT = 0.4  # +40% churn per recent ticket ...
+TICKET_CHURN_CAP = 3.0  # ... up to 3x
+
+# Base reason weights. "Business closed" stays modest because one closure also
+# ends every other product the business holds.
+CHURN_REASONS = {
+    "Price": 0.20,
+    "Competitor offer": 0.15,
+    "Service quality": 0.15,
+    "Business closed": 0.14,
+    "Relocation": 0.14,
+    "Other": 0.22,
+}
+SERVICE_REASON_LIFT = 4.0  # "Service quality" weight with 2+ recent tickets
+PRICE_REASON_LIFT = 3.0  # "Price" weight soon after a price rise
+MICRO_CLOSURE_LIFT = 1.5  # "Business closed" weight for micro businesses
+
+
+@dataclass(frozen=True)
+class PriceRevision:
+    effective: date
+    increases: dict[str, float]  # product code -> fractional rise
+
+
+PRICE_REVISIONS: tuple[PriceRevision, ...] = (
+    PriceRevision(date(2026, 1, 1), {"BWBB": 0.08, "BTV": 0.06}),
+)
+PRICE_RISE_CHURN_MONTHS = 3  # churn stays higher for this many months ...
+PRICE_RISE_CHURN_LIFT = 1.6  # ... by this factor, for existing subscriptions
+
+# ---------------------------------------------------------------------------
+# Monthly simulation: support tickets
+# ---------------------------------------------------------------------------
+
+# Expected tickets per active subscription per month, before customer proneness.
+TICKET_RATE = {"BFIB": 0.11, "BWBB": 0.19, "BTV": 0.095, "CMOB": 0.06}
+# Some customers report far more faults than others (gamma shape; lower = more uneven).
+FAULT_PRONENESS_SHAPE = 1.5
+
+TICKET_CATEGORIES = {
+    "Broadband": {"Fault": 0.40, "Slow speed": 0.25, "Billing query": 0.15,
+                  "Service request": 0.12, "Complaint": 0.08},
+    "TV": {"Fault": 0.45, "Slow speed": 0.00, "Billing query": 0.20,
+           "Service request": 0.25, "Complaint": 0.10},
+    "Mobile": {"Fault": 0.25, "Slow speed": 0.15, "Billing query": 0.30,
+               "Service request": 0.22, "Complaint": 0.08},
+}
+TICKET_PRIORITY = {
+    "Micro": {"Low": 0.45, "Medium": 0.45, "High": 0.10},
+    "SME": {"Low": 0.35, "Medium": 0.50, "High": 0.15},
+    "Corporate": {"Low": 0.25, "Medium": 0.50, "High": 0.25},
+}
+RESOLUTION_DAYS = {"High": (0, 2), "Medium": (1, 5), "Low": (2, 10)}  # (fastest, slowest)
+
+# ---------------------------------------------------------------------------
+# Billing and collections
+# ---------------------------------------------------------------------------
+
+PAYMENT_TERMS_DAYS = 30
+
+# How customers pay: share of each payer type per segment ...
+PAYER_MIX = {
+    "Micro": {"prompt": 0.48, "normal": 0.33, "slow": 0.13, "defaulter": 0.06},
+    "SME": {"prompt": 0.57, "normal": 0.31, "slow": 0.09, "defaulter": 0.03},
+    "Corporate": {"prompt": 0.67, "normal": 0.27, "slow": 0.05, "defaulter": 0.01},
+}
+
+
+@dataclass(frozen=True)
+class PayerBehaviour:
+    fastest_days: int
+    slowest_days: int
+    never_pays: float  # chance that an invoice is never paid
+
+
+# ... and how each payer type behaves.
+PAYER_BEHAVIOUR = {
+    "prompt": PayerBehaviour(2, 14, 0.0),
+    "normal": PayerBehaviour(8, 27, 0.0),
+    "slow": PayerBehaviour(20, 55, 0.0),
+    "defaulter": PayerBehaviour(35, 90, 0.7),
+}
+
+PAYMENT_METHOD_MIX = {
+    "Micro": {"Cash": 0.35, "Card": 0.25, "Bank transfer": 0.25, "Cheque": 0.15},
+    "SME": {"Bank transfer": 0.45, "Cheque": 0.25, "Card": 0.20, "Cash": 0.10},
+    "Corporate": {"Bank transfer": 0.70, "Cheque": 0.25, "Card": 0.05},
+}
+CHEQUE_EXTRA_DAYS = 3  # cheques take longer to clear
+
+# ---------------------------------------------------------------------------
+# Targets
+# ---------------------------------------------------------------------------
+
+TARGET_STRETCH = 1.05  # targets sit 5% above the planned run-rate

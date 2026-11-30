@@ -7,6 +7,7 @@ each month.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from datetime import timedelta
 
 import numpy as np
@@ -22,12 +23,21 @@ def build_customers(
     join_dates: np.ndarray,
     first_number: int,
     rng: np.random.Generator,
+    district_weights: Mapping[str, float] | None = None,
+    manager_weights: Mapping[str, float] | None = None,
 ) -> pd.DataFrame:
-    """Create one customer per join date, numbered from `first_number`."""
+    """Create one customer per join date, numbered from `first_number`.
+
+    By default districts follow their configured weights and account managers
+    in a district are equally likely. The monthly simulation passes its own
+    weights so that stronger sellers win more of the new customers.
+    """
     count = len(join_dates)
     segments = weighted_choice(rng, config.SEGMENT_SHARES, count)
     industries = weighted_choice(rng, config.INDUSTRY_SHARES, count)
-    district_codes = weighted_choice(rng, {d.code: d.weight for d in config.DISTRICTS}, count)
+    if district_weights is None:
+        district_weights = {d.code: d.weight for d in config.DISTRICTS}
+    district_codes = weighted_choice(rng, district_weights, count)
     district_names = reference.geography.set_index("district_code")["district_name"]
 
     return pd.DataFrame(
@@ -39,7 +49,7 @@ def build_customers(
             "district_code": district_codes,  # working column; files carry the name
             "district": district_names.loc[district_codes].to_numpy(),
             "account_manager_id": _assign_account_managers(
-                district_codes, reference.account_managers_by_district(), rng
+                district_codes, reference.account_managers_by_district(), rng, manager_weights
             ),
             "customer_since": pd.to_datetime(join_dates),
         }
@@ -148,12 +158,17 @@ def _assign_account_managers(
     district_codes: np.ndarray,
     managers_by_district: dict[str, np.ndarray],
     rng: np.random.Generator,
+    manager_weights: Mapping[str, float] | None = None,
 ) -> np.ndarray:
     """Give each customer an account manager who covers their district."""
     assigned = np.empty(len(district_codes), dtype=object)
     for code, manager_ids in managers_by_district.items():
         in_district = district_codes == code
-        assigned[in_district] = rng.choice(manager_ids, size=int(in_district.sum()))
+        chances = None
+        if manager_weights is not None:
+            weights = np.array([manager_weights[manager] for manager in manager_ids], dtype=float)
+            chances = weights / weights.sum()
+        assigned[in_district] = rng.choice(manager_ids, size=int(in_district.sum()), p=chances)
     return assigned
 
 
