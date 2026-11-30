@@ -379,11 +379,13 @@ class _Simulation:
         rng = self.rng["sign_ups"]
         capacity = self._capacity(month)
         # Districts whose account managers sell more win more new customers.
-        district_weights = {
-            d.code: d.weight * capacity.loc[self.managers_by_district[d.code]].mean()
-            for d in config.DISTRICTS
-        }
-        count = int(rng.poisson(config.NEW_CUSTOMERS_PER_MONTH * month.demand))
+        district_weights = self._district_selling_power(capacity)
+        # Lost selling capacity (e.g. a partner leaving) means fewer sign-ups overall,
+        # not the same number shifted to other districts.
+        still_selling = sum(district_weights.values()) / sum(
+            self._district_selling_power(self.skill).values()
+        )
+        count = int(rng.poisson(config.NEW_CUSTOMERS_PER_MONTH * month.demand * still_selling))
         join_dates = np.sort(random_dates(rng, month.start, month.end, count))
         new = build_customers(
             self.reference, join_dates, self.next_customer, rng,
@@ -505,6 +507,13 @@ class _Simulation:
         launch = config.COMPETITOR_LAUNCH
         exposed = np.isin(district, launch.district_codes) & (month.start >= pd.Timestamp(launch.start))
         return np.where(exposed, launch.sales_factor, 1.0)
+
+    def _district_selling_power(self, capacity: pd.Series) -> dict[str, float]:
+        """District weight times the average capacity of its account managers."""
+        return {
+            d.code: d.weight * capacity.loc[self.managers_by_district[d.code]].mean()
+            for d in config.DISTRICTS
+        }
 
     def _seller_capacity(self, customer_ids: object, month: Month) -> np.ndarray:
         managers = self._customer_column(customer_ids, "account_manager_id")

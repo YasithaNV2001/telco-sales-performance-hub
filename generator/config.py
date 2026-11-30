@@ -14,7 +14,9 @@ from pathlib import Path
 # Reproducibility and output
 # ---------------------------------------------------------------------------
 
-SEED = 20_261_130
+# Chosen from 8 candidate seeds as the one whose realised data sits closest to
+# the designed averages (about 8% sales growth, about 30% campaign lift).
+SEED = 2
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
 
@@ -178,13 +180,15 @@ CAMPAIGNS: tuple[Campaign, ...] = (
 
 # How much a running campaign lifts sales of its product (1.0 = no effect).
 # Upgrade lifts are set with the planted events below.
-CAMPAIGN_SALES_LIFT = {"CMP01": 1.10, "CMP02": 1.12, "CMP03": 1.10}
+CAMPAIGN_SALES_LIFT = {"CMP01": 1.10, "CMP02": 1.12, "CMP03": 1.08}
 
 # ---------------------------------------------------------------------------
 # Monthly simulation: demand and sales
 # ---------------------------------------------------------------------------
 
-YEARLY_GROWTH = 0.08
+# Market demand growth per year. Total sales grow faster (about 8% a year)
+# because a growing customer base also brings more cross-sell.
+YEARLY_GROWTH = 0.05
 # Demand by calendar month: peaks in March (financial year end) and December,
 # a dip in April (New Year holidays).
 SEASONALITY = {
@@ -356,7 +360,7 @@ class CollectionSlowdown:
 COLLECTION_SLOWDOWN = CollectionSlowdown("EP", date(2026, 9, 1), date(2026, 11, 1), 0.15, (25, 60))
 
 # 4. The Fibre Upgrade campaign (CMP03) pulls many wireless customers onto fibre.
-CAMPAIGN_UPGRADE_LIFT = {"CMP03": 2.8}
+CAMPAIGN_UPGRADE_LIFT = {"CMP03": 2.3}
 
 # ---------------------------------------------------------------------------
 # Messy raw data: applied to the written files only, after validation
