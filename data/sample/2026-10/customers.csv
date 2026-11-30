@@ -1,0 +1,101 @@
+customer_id,customer_name,segment,industry,district,account_manager_id,customer_since
+C14816,Sunrise Textiles (Pvt) Ltd,SME,Retail,Kilinochchi,AM36,2026-10-01
+C14817,Green Valley Guest House,Micro,Hospitality,Galle,AM27,2026-10-01
+C14818,Green Valley Distributors,Micro,Logistics,Gampaha,AM15,2026-10-01
+C14819,New Era Architects (Pvt) Ltd,SME,Professional services,Colombo,AM01,2026-10-01
+C14820,Prime Mart,Micro,Retail,Colombo,AM04,2026-10-01
+C14821,Heritage Stores (Pvt) Ltd,SME,Retail,Kalutara,AM20,2026-10-01
+C14822,Coconut Grove Finance,Micro,Financial services,Trincomalee,AM45,2026-10-02
+C14823,Liberty Supermarket (Pvt) Ltd,SME,Retail,Gampaha,AM18,2026-10-02
+C14824,Liberty Traders,Micro,Retail,Trincomalee,AM44,2026-10-02
+C14825,Star Industries (Pvt) Ltd,SME,Manufacturing,Anuradhapura,AM52,2026-10-02
+C14826,Hilltop Mart (Pvt) Ltd,SME,Retail,Kegalle,AM60,2026-10-02
+C14827,Galaxy Contractors,Micro,Construction,Matara,AM32,2026-10-03
+C14828,New Era Developers,Micro,Construction,Gampaha,AM17,2026-10-04
+C14829,Lotus Couriers (Pvt) Ltd,SME,Logistics,Batticaloa,AM41,2026-10-04
+C14830,Mountain Garments (Pvt) Ltd,SME,Manufacturing,Jaffna,AM35,2026-10-04
+C14831,Pearl Architects,Micro,Professional services,Vavuniya,AM38,2026-10-04
+C14832,Riverside Hardware (Pvt) Ltd,SME,Retail,Gampaha,AM18,2026-10-04
+C14833,Citylink Plantations (Pvt) Ltd,SME,Agriculture,Gampaha,AM14,2026-10-05
+C14834,Sunset Engineering (Pvt) Ltd,SME,Construction,Galle,AM30,2026-10-05
+C14835,Blue Sky Contractors (Pvt) Ltd,SME,Construction,Jaffna,AM35,2026-10-05
+C14836,Lotus Hardware,Micro,Retail,Batticaloa,AM40,2026-10-05
+C14837,Ocean Stores,Micro,Retail,Jaffna,AM35,2026-10-05
+C14838,Amber Leasing,Micro,Financial services,Kandy,AM23,2026-10-05
+C14839,Lighthouse Resort (Pvt) Ltd,SME,Hospitality,Galle,AM30,2026-10-05
+C14840,Morning Star Agency (Pvt) Ltd,SME,Professional services,Ratnapura,AM57,2026-10-05
+C14841,Silver Restaurant (Pvt) Ltd,SME,Hospitality,Galle,AM28,2026-10-05
+C14842,Peacock Bakery PLC,Corporate,Hospitality,Nuwara Eliya,AM26,2026-10-05
+C14843,Crown Architects (Pvt) Ltd,SME,Professional services,Kandy,AM24,2026-10-05
+C14844,Crown Freight (Pvt) Ltd,SME,Logistics,Gampaha,AM15,2026-10-06
+C14845,Mountain Traders (Pvt) Ltd,SME,Retail,Colombo,AM10,2026-10-06
+C14846,Lagoon Mart,Micro,Retail,Puttalam,AM50,2026-10-06
+C14847,Liberty Developers (Pvt) Ltd,SME,Construction,Badulla,AM54,2026-10-06
+C14848,Sunset Associates (Pvt) Ltd,SME,Professional services,Colombo,AM07,2026-10-06
+C14849,New Era Associates,Micro,Professional services,Batticaloa,AM40,2026-10-06
+C14850,Riverside Resort (Pvt) Ltd,SME,Hospitality,Ratnapura,AM57,2026-10-06
+C14851,Heritage Dental Clinic,Micro,Healthcare,Colombo,AM08,2026-10-07
+C14852,Cinnamon Printers,Micro,Manufacturing,Gampaha,AM13,2026-10-07
+C14853,Lighthouse Packaging,Micro,Manufacturing,Gampaha,AM17,2026-10-07
+C14854,Sunrise Dental Clinic,Micro,Healthcare,Ratnapura,AM57,2026-10-07
+C14855,Mountain Mart (Pvt) Ltd,SME,Retail,Gampaha,AM16,2026-10-07
+C14856,Star Investments,Micro,Financial services,Colombo,AM05,2026-10-07
+C14857,Lagoon Industries,Micro,Manufacturing,Colombo,AM03,2026-10-07
+C14858,New Era Bakery (Pvt) Ltd,SME,Hospitality,Kalutara,AM20,2026-10-08
+C14859,Harbour Pharmacy PLC,Corporate,Healthcare,Galle,AM29,2026-10-08
+C14860,Prime Institute,Micro,Education,Kandy,AM22,2026-10-08
+C14861,Peacock Hotel,Micro,Hospitality,Colombo,AM08,2026-10-08
+C14862,Diamond Law Chambers (Pvt) Ltd,SME,Professional services,Ratnapura,AM57,2026-10-08
+C14863,Golden Agro (Pvt) Ltd,SME,Agriculture,Colombo,AM08,2026-10-08
+C14864,Hilltop Estates,Micro,Agriculture,Matara,AM32,2026-10-08
+C14865,Serendib Associates (Pvt) Ltd,SME,Professional services,Gampaha,AM15,2026-10-08
+C14866,Pearl Accountants PLC,Corporate,Professional services,Batticaloa,AM41,2026-10-08
+C14867,Riverside Credit (Pvt) Ltd,SME,Financial services,Kalutara,AM20,2026-10-10
+C14868,Heritage Supermarket,Micro,Retail,Kandy,AM21,2026-10-10
+C14869,Serendib Laboratories,Micro,Healthcare,Gampaha,AM13,2026-10-10
+C14870,Liberty Credit (Pvt) Ltd,Corporate,Financial services,Gampaha,AM13,2026-10-10
+C14871,Prime Guest House (Pvt) Ltd,SME,Hospitality,Batticaloa,AM41,2026-10-10
+C14872,Liberty Industries (Pvt) Ltd,Corporate,Manufacturing,Matale,AM25,2026-10-10
+C14873,Unity Engineering Works,Micro,Manufacturing,Kegalle,AM59,2026-10-10
+C14874,Lagoon Supermarket PLC,Corporate,Retail,Matara,AM32,2026-10-10
+C14875,Ocean Seeds (Pvt) Ltd,SME,Agriculture,Ampara,AM42,2026-10-11
+C14876,Victory Logistics,Micro,Logistics,Kandy,AM21,2026-10-11
+C14877,Citylink Seeds,Micro,Agriculture,Anuradhapura,AM51,2026-10-11
+C14878,Harbour Stores (Pvt) Ltd,SME,Retail,Galle,AM29,2026-10-11
+C14879,Unity Cafe (Pvt) Ltd,SME,Hospitality,Colombo,AM02,2026-10-11
+C14880,Hilltop Traders,Micro,Retail,Ratnapura,AM57,2026-10-11
+C14881,Harbour Farms (Pvt) Ltd,SME,Agriculture,Kandy,AM24,2026-10-11
+C14882,Green Valley Resort (Pvt) Ltd,SME,Hospitality,Gampaha,AM13,2026-10-12
+C14883,Star Mart,Micro,Retail,Mannar,AM37,2026-10-12
+C14884,Metro Consultants,Micro,Professional services,Colombo,AM11,2026-10-12
+C14885,Spice Bakery,Micro,Hospitality,Colombo,AM12,2026-10-12
+C14886,Cinnamon Traders,Micro,Retail,Colombo,AM02,2026-10-12
+C14887,Serendib Hotel,Micro,Hospitality,Galle,AM30,2026-10-12
+C14888,New Era Printers,Micro,Manufacturing,Kandy,AM21,2026-10-13
+C14889,Hilltop Engineering Works (Pvt) Ltd,SME,Manufacturing,Jaffna,AM35,2026-10-13
+C14890,Silver Printers,Micro,Manufacturing,Gampaha,AM17,2026-10-13
+C14891,Victory Seeds (Pvt) Ltd,SME,Agriculture,Nuwara Eliya,AM26,2026-10-13
+C14892,Pearl Dental Clinic,Micro,Healthcare,Colombo,AM12,2026-10-13
+C14893,Victory Shipping,Micro,Logistics,Kurunegala,AM46,2026-10-13
+C14894,Lakeside Institute (Pvt) Ltd,SME,Education,Colombo,AM01,2026-10-13
+C14895,Sunrise Agency (Pvt) Ltd,SME,Professional services,Colombo,AM07,2026-10-14
+C14896,Riverside Supermarket (Pvt) Ltd,SME,Retail,Kegalle,AM59,2026-10-14
+C14897,Hilltop Packaging,Micro,Manufacturing,Galle,AM29,2026-10-14
+C14898,Sunset Laboratories (Pvt) Ltd,SME,Healthcare,Gampaha,AM18,2026-10-14
+C14899,Diamond Engineering,Micro,Construction,Gampaha,AM14,2026-10-14
+C14900,Riverside Industries (Pvt) Ltd,SME,Manufacturing,Ratnapura,AM57,2026-10-14
+C14901,Amber Traders,Micro,Retail,Galle,AM29,2026-10-14
+C14902,Palm Couriers,Micro,Logistics,Jaffna,AM35,2026-10-14
+C14903,Liberty Industries (Pvt) Ltd,SME,Manufacturing,Colombo,AM03,2026-10-14
+C14904,Mountain Bakery (Pvt) Ltd,SME,Hospitality,Mullaitivu,AM39,2026-10-14
+C14905,Cinnamon Tuition Centre,Micro,Education,Gampaha,AM14,2026-10-14
+C14906,Pearl Hotel (Pvt) Ltd,SME,Hospitality,Colombo,AM07,2026-10-14
+C14907,Island Garments (Pvt) Ltd,Corporate,Manufacturing,Colombo,AM10,2026-10-15
+C14908,Citylink Developers (Pvt) Ltd,SME,Construction,Kandy,AM21,2026-10-15
+C14909,Heritage Institute (Pvt) Ltd,Corporate,Education,Colombo,AM10,2026-10-15
+C14910,Star Consultants (Pvt) Ltd,SME,Professional services,Kalutara,AM20,2026-10-15
+C14911,Peacock Traders (Pvt) Ltd,SME,Retail,Badulla,AM54,2026-10-15
+C14912,Rainbow Restaurant (Pvt) Ltd,SME,Hospitality,Kurunegala,AM47,2026-10-16
+C14913,Silver Hotel,Micro,Hospitality,Ampara,AM43,2026-10-16
+C14914,Island Hardware,Micro,Retail,Nuwara Eliya,AM26,2026-10-16
+C14915,Emerald Packaging,Micro,Manufacturing,Galle,AM28,2026-10-16

@@ -1,0 +1,5 @@
+product_code,product_name,product_category,billing_unit,min_monthly_fee,max_monthly_fee
+BFIB,Business Fibre,Broadband,Line,8000.00,40000.00
+BWBB,Business Wireless Broadband,Broadband,Line,4000.00,15000.00
+BTV,Business TV,TV,Line,2500.00,8000.00
+CMOB,Corporate Mobile,Mobile,Connection,1500.00,5000.00

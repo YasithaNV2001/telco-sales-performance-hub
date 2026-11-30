@@ -1,0 +1,805 @@
+{
+  "files": {
+    "2024-12/customers.csv": {
+      "rows": 11189,
+      "sha256": "3a665c52de729b5737cc5e63391fc7f6b398366e3385503b808239bf2e297a85"
+    },
+    "2024-12/disconnections.csv": {
+      "rows": 194,
+      "sha256": "32b6adf407843fa94040ffe979da8891c4ba1d3f390764a82a1afa320e87b5fb"
+    },
+    "2024-12/invoices.csv": {
+      "rows": 20092,
+      "sha256": "adde2b53cb853be5baa80491d67d06082d28eb74fc7550b6495396899bd37a50"
+    },
+    "2024-12/payments.csv": {
+      "rows": 17955,
+      "sha256": "8ccfb952bcd5e652dc3c4ce4ff637e5bd2138ed366cac4741a6c595d3f7f6ad5"
+    },
+    "2024-12/sales_orders.csv": {
+      "rows": 527,
+      "sha256": "ab66edcc0b29614166fc2a24f411d1b356532ae2a555372ca84d8f3d84b00981"
+    },
+    "2024-12/subscriptions.csv": {
+      "rows": 20610,
+      "sha256": "ff8a40a68866e50a375854b9277e4c1a83a07e67e5e30274e599c5373d2be45e"
+    },
+    "2024-12/support_tickets.csv": {
+      "rows": 2308,
+      "sha256": "780b8d30ab8c35283b1722448315714f9f33bc872c6b90561f10e1fa1eade409"
+    },
+    "2024-12/targets.csv": {
+      "rows": 240,
+      "sha256": "94c8625f0584cd3d500d4dcb9d25effcd150b3ad30408c9a5d8fa76a86e13221"
+    },
+    "2025-01/customers.csv": {
+      "rows": 177,
+      "sha256": "1e8705cf09435705266ed5033db0fd957d2f11b946d4ace32d3e4030b48a8340"
+    },
+    "2025-01/disconnections.csv": {
+      "rows": 194,
+      "sha256": "13fca1d95060b4f23c1bce131234b9a0a665b9e98196e04d2911d51383e74158"
+    },
+    "2025-01/invoices.csv": {
+      "rows": 20386,
+      "sha256": "7004c4e7d9b73e68455469b05130a73c39f8852c76b2a18b8765eca99b926355"
+    },
+    "2025-01/payments.csv": {
+      "rows": 19818,
+      "sha256": "d7d330867e4a730e778583f36bfceefe54bed20f041d25523e26ce3ffc380528"
+    },
+    "2025-01/sales_orders.csv": {
+      "rows": 464,
+      "sha256": "1d0c0d921042a4cdbb93f2fc8fd8f834f0012d012f5eb208127d4b0cbd8c9d23"
+    },
+    "2025-01/subscriptions.csv": {
+      "rows": 456,
+      "sha256": "6386cd6c7a63b6df2788ffaa4345bc4b78d1463c76dc67e425d3f11b31a76584"
+    },
+    "2025-01/support_tickets.csv": {
+      "rows": 2355,
+      "sha256": "6dbe3ccbc0df1eba1f7502a861b46c71bfa04d7942faf93a60903f53cf6dbbd5"
+    },
+    "2025-01/targets.csv": {
+      "rows": 240,
+      "sha256": "7724b81adacc35067ed605a40a3d475b222fd3784ef0246eb81eec6bddd7a11b"
+    },
+    "2025-02/customers.csv": {
+      "rows": 153,
+      "sha256": "6df2a17914462c94dbd6ade25fa98fd8494c72cf2dc73c6cc33d5bfc8cce139a"
+    },
+    "2025-02/disconnections.csv": {
+      "rows": 195,
+      "sha256": "70592286ceaf16f460b3a112e769e4c1b8f625163a9dd4a2b90830e166072cdc"
+    },
+    "2025-02/invoices.csv": {
+      "rows": 20648,
+      "sha256": "f8acbd82ed1bd6305f92d2d93d6515ae5f77fe60f871205cc841201774d56195"
+    },
+    "2025-02/payments.csv": {
+      "rows": 19782,
+      "sha256": "c47e12b31dbe7c61746ce6b9c2b7ef152e1abfc08434551f569d6a75e032c077"
+    },
+    "2025-02/sales_orders.csv": {
+      "rows": 433,
+      "sha256": "da23ff4d94e6f45757df90e419af04cd435f8678a5acfe17ac8cb93023bcb3ec"
+    },
+    "2025-02/subscriptions.csv": {
+      "rows": 429,
+      "sha256": "eabe248ee7fbad8d4c64a3c5a7a318f64b5ed97e1cd5a3cfe913f257f6750330"
+    },
+    "2025-02/support_tickets.csv": {
+      "rows": 2335,
+      "sha256": "c47defd184c23af9b3b3609df6b43694bb7a5a07d07989450c601b170dcb34cf"
+    },
+    "2025-02/targets.csv": {
+      "rows": 240,
+      "sha256": "e4b901daa8b0c779dd9a39b8902dd0867cc0350a41f29c9a68cd4dc81b5575aa"
+    },
+    "2025-03/customers.csv": {
+      "rows": 195,
+      "sha256": "893f782d2c5934c68225cc093adb18391f74acac6ff35f442d930404158c0206"
+    },
+    "2025-03/disconnections.csv": {
+      "rows": 217,
+      "sha256": "530eb55bbb6b5e3e18821643de285c0afb264671521e2dbecbf3b5d8c31ca6ab"
+    },
+    "2025-03/invoices.csv": {
+      "rows": 20858,
+      "sha256": "5b08f88480b2a222a5596cdf315f60c484b88939e900da0d0b2be3d53cc8c3f2"
+    },
+    "2025-03/payments.csv": {
+      "rows": 20822,
+      "sha256": "82c4f3e3b478178665c2fb7d77caf8bf5877189bbb6c9d9ff8da80b2fbffcf3d"
+    },
+    "2025-03/sales_orders.csv": {
+      "rows": 558,
+      "sha256": "39e690e7906912a6efc1bf41eeef693fbf0cb421471748b3ccb6ca0e23cf1c17"
+    },
+    "2025-03/subscriptions.csv": {
+      "rows": 551,
+      "sha256": "ef1463a44cc636783d6e8f68c0bcf58c06dff155ab0a7aa52f10ceb26779489b"
+    },
+    "2025-03/support_tickets.csv": {
+      "rows": 2394,
+      "sha256": "31d6b1db47ae319bc67052bded0f6cf12a7c88ffb638e36a1bc967fe040aed48"
+    },
+    "2025-03/targets.csv": {
+      "rows": 240,
+      "sha256": "5495ba260b368698192df3859190999076be91f396ce1288a1314c8a58fb1ec4"
+    },
+    "2025-04/customers.csv": {
+      "rows": 134,
+      "sha256": "d2b70c037969ad2381a1114a985a56be47605fffff18a038754db425c2899b5d"
+    },
+    "2025-04/disconnections.csv": {
+      "rows": 207,
+      "sha256": "aedebe1dd186862a1cb8bf03c06ae67f7a04c2049b409af85e7ea95d873613f9"
+    },
+    "2025-04/invoices.csv": {
+      "rows": 21161,
+      "sha256": "7be96976e96e19cef8ebc361d8915063e8780fa20be2ae00bc0f48b24d5ca6f2"
+    },
+    "2025-04/payments.csv": {
+      "rows": 20560,
+      "sha256": "8ca7adf8482a52d595e21479105a4ea6b1a9ce1d7f3f929526c3be4e34b43517"
+    },
+    "2025-04/sales_orders.csv": {
+      "rows": 371,
+      "sha256": "f14ea677a9bf02c54dce715fbecfb8f67946eaa85e78383d8b581d9a2e04e125"
+    },
+    "2025-04/subscriptions.csv": {
+      "rows": 369,
+      "sha256": "633e6ae58f2eb4e4abf7fcd8e30817014381807f24c5fc2a30cdd19d5b66ce47"
+    },
+    "2025-04/support_tickets.csv": {
+      "rows": 2412,
+      "sha256": "1873d92921fa1994689540671c3f6e4b6bf765ee6acfedcf2271733b4e099cff"
+    },
+    "2025-04/targets.csv": {
+      "rows": 240,
+      "sha256": "88d2933261b7aa57119c53a5aa4ca43537b39a404d84850870b0a02d35d09bf2"
+    },
+    "2025-05/customers.csv": {
+      "rows": 160,
+      "sha256": "3e1330303890142f7d80433f48b6c34dedba122d4e91aea05fd0456a793600ec"
+    },
+    "2025-05/disconnections.csv": {
+      "rows": 230,
+      "sha256": "07642936591f8180315dc1b05b6bc421d18eeb23aefe9bd83b4149dd90182d18"
+    },
+    "2025-05/invoices.csv": {
+      "rows": 21300,
+      "sha256": "56fca622e61c00bed7185c47fbe66697d50cee3f41603463470ae0a360751de9"
+    },
+    "2025-05/payments.csv": {
+      "rows": 21016,
+      "sha256": "ebe6f9c077e91d9e14a85fc39085f528f3ee7538e4ca23578d76311dde68cb6a"
+    },
+    "2025-05/sales_orders.csv": {
+      "rows": 460,
+      "sha256": "6eb2fba3637c5ab5d6bb59bf0b7ec848c5e7399ed1d688bcec7701b0b2483f80"
+    },
+    "2025-05/subscriptions.csv": {
+      "rows": 452,
+      "sha256": "dacf9698188e5b1e0942386105842df24162a868b977d15ae715fee5c9b30668"
+    },
+    "2025-05/support_tickets.csv": {
+      "rows": 2438,
+      "sha256": "162d92a83745608be9b561b510cb62cd00547d67a5fab053f71fcb9d5dbccb39"
+    },
+    "2025-05/targets.csv": {
+      "rows": 240,
+      "sha256": "1a7fcf693f5505895d5dc49915b0ff2707a290df150bf8f79e988823b3787bcf"
+    },
+    "2025-06/customers.csv": {
+      "rows": 187,
+      "sha256": "56f7c76ed51571049ba251fb185df7259f98a5d12ec9b3a08e88d2ff8f2bcb3e"
+    },
+    "2025-06/disconnections.csv": {
+      "rows": 216,
+      "sha256": "c1faa9fbe751098d09db6c03c199b91c1633b37b43dee44d713299f6284a01a6"
+    },
+    "2025-06/invoices.csv": {
+      "rows": 21501,
+      "sha256": "8efdcd3e124918fec5fb57d7603985b5c59c72cb86de2afa66a5cc2454e6909b"
+    },
+    "2025-06/payments.csv": {
+      "rows": 20877,
+      "sha256": "d204ff78638b3b5f370b51079d0a33aaa61796be78744e64ae67702462d31478"
+    },
+    "2025-06/sales_orders.csv": {
+      "rows": 485,
+      "sha256": "4ff23c84e3b86dd2747b5e5b5875768152a860ab5e44521de96fe2a8c4734c5f"
+    },
+    "2025-06/subscriptions.csv": {
+      "rows": 482,
+      "sha256": "a1d86c9de4b6aeaf84de9e459dd2c92ad0fecfecd3dd98f4d82389e94a5088a4"
+    },
+    "2025-06/support_tickets.csv": {
+      "rows": 2404,
+      "sha256": "f0fed8be43c2cac6e5fcec7bb30fa2c3f2f744444f75c6790a5826b8e4400662"
+    },
+    "2025-06/targets.csv": {
+      "rows": 240,
+      "sha256": "430af9f2c2e82d7c683af12a5f65b75998bc78c955fdfc31f51322f970355b28"
+    },
+    "2025-07/customers.csv": {
+      "rows": 176,
+      "sha256": "f3b41f629ca76b97c8640dae03d87a03cb69f0ddce9036441f616f4cf7956459"
+    },
+    "2025-07/disconnections.csv": {
+      "rows": 208,
+      "sha256": "17d368d227d28e5d77634854a674314de6689c0782985b5d78296de08cd39cab"
+    },
+    "2025-07/invoices.csv": {
+      "rows": 21751,
+      "sha256": "543280599b8a1a1a8714a9617dc121cc149f1e06ef938237f5b4eea273ce99d3"
+    },
+    "2025-07/payments.csv": {
+      "rows": 21460,
+      "sha256": "73bb847f0b52a7ba3a136df5823223e0f9e8d6403bca96031c65306715223cd6"
+    },
+    "2025-07/sales_orders.csv": {
+      "rows": 466,
+      "sha256": "dd52d5781874ded4d8ca95a236bd568e1d289ed22fb8183bcf9d91f609106f0f"
+    },
+    "2025-07/subscriptions.csv": {
+      "rows": 461,
+      "sha256": "3f0354fc3ee76be5933445fe56d659b90ad7853bb400033801f8d8473fbca2c5"
+    },
+    "2025-07/support_tickets.csv": {
+      "rows": 2469,
+      "sha256": "8c70be8bfd296cfdeca2afb5f54afd849c76496e12967bfa437ff9e241d8f029"
+    },
+    "2025-07/targets.csv": {
+      "rows": 240,
+      "sha256": "5cc4d589a6ebfc35bdb69400fa2d9085583865370843661d30d6e2741588e134"
+    },
+    "2025-08/customers.csv": {
+      "rows": 189,
+      "sha256": "58750790f3e5957b5c16c313aff4a006b5b881e701581de894989ca39e7b316a"
+    },
+    "2025-08/disconnections.csv": {
+      "rows": 221,
+      "sha256": "b9a04d934b938e906bff671b2a7fd6e98836edf2d0f7c68b08115bb5916b51c2"
+    },
+    "2025-08/invoices.csv": {
+      "rows": 21975,
+      "sha256": "0764c494fe39ee88b88f184fe54fcaaf75377bed5550e5cf8c87c1b3609da2d4"
+    },
+    "2025-08/payments.csv": {
+      "rows": 21479,
+      "sha256": "23f6ebbb8173f7bc94d2a09fad5f10436769dd374355c3af380ba717c054501e"
+    },
+    "2025-08/sales_orders.csv": {
+      "rows": 462,
+      "sha256": "e248f5a56c8967b027e2876f2fac08f53b8e4870b3f5c75f30c53cd794970ae7"
+    },
+    "2025-08/subscriptions.csv": {
+      "rows": 462,
+      "sha256": "365728e7e70a96c32b789505cd5ace58c15ac7e6d22840cc53cb7c440ce8371b"
+    },
+    "2025-08/support_tickets.csv": {
+      "rows": 2426,
+      "sha256": "6c2251dc645ada30018affad09d34c637d25e55a8af2d012a3e8ef9da162dc63"
+    },
+    "2025-08/targets.csv": {
+      "rows": 240,
+      "sha256": "7d9f6c6d00991038d6010d5898a53de7e9e96c41b75851248fc9bc83045b78d7"
+    },
+    "2025-09/customers.csv": {
+      "rows": 181,
+      "sha256": "7ef69869cb82a97e1cf274b19ac0cd26e9aec5b65fc94eea837720ba638fc65d"
+    },
+    "2025-09/disconnections.csv": {
+      "rows": 201,
+      "sha256": "88df759439f75d276c87b1ab3245527f6178186dde29a97ce4177782264f5521"
+    },
+    "2025-09/invoices.csv": {
+      "rows": 22197,
+      "sha256": "65e030650e222922b27f0f1cbe64115cab15106b6bb21930da47f3c2144fd653"
+    },
+    "2025-09/payments.csv": {
+      "rows": 21617,
+      "sha256": "1d1241e7bef29f5c34c5cf3f0c916fc3b78fb6ed6c99e2b3bc04570ec4647a86"
+    },
+    "2025-09/sales_orders.csv": {
+      "rows": 469,
+      "sha256": "5779c8b6d9d398014f888c2c9261203a523961afcb1ddc78abb0bd4cb276ad02"
+    },
+    "2025-09/subscriptions.csv": {
+      "rows": 467,
+      "sha256": "16c9a6a291188d838da593c69ec7049ca12332e648ff5228a82c507b7cfbe480"
+    },
+    "2025-09/support_tickets.csv": {
+      "rows": 2482,
+      "sha256": "9e455820f682252f10b2ab5731962d88880fabd3f818b36970a70003816eda61"
+    },
+    "2025-09/targets.csv": {
+      "rows": 240,
+      "sha256": "399913efaa9d5547275eb1ee185e70e1116a6af0b765b81b10b8228baeb0a996"
+    },
+    "2025-10/customers.csv": {
+      "rows": 161,
+      "sha256": "54c24fd21b464157ab7dc64cce724428391c0b28c6173e15cbec8d64c151dff2"
+    },
+    "2025-10/disconnections.csv": {
+      "rows": 207,
+      "sha256": "fed6ede0b2c7895c2ace41f26143a2dddb6f5556bba779cd6a19a8553e4fcb81"
+    },
+    "2025-10/invoices.csv": {
+      "rows": 22450,
+      "sha256": "4febca93f7c7b1ace0925c80df7d3f0be3f52f32f70e9f65e3a1c55f6510e325"
+    },
+    "2025-10/payments.csv": {
+      "rows": 22106,
+      "sha256": "552f373a4c4f4f46881bf8576409a095361dc32b39cb172383c5e1106a4cafef"
+    },
+    "2025-10/sales_orders.csv": {
+      "rows": 466,
+      "sha256": "de438cd6a6728ac166c0b68b5e10fbdecd5477712de755ab2b5efd8f8a252e2e"
+    },
+    "2025-10/subscriptions.csv": {
+      "rows": 460,
+      "sha256": "db91a25191727e1e108a609af9307be99ce85e82b848cd6a07c7056e7a435337"
+    },
+    "2025-10/support_tickets.csv": {
+      "rows": 2487,
+      "sha256": "32b05c9f433b7265b814b9f9469a53b5d2a7ebeb72e99bd71d2f275cd66e1480"
+    },
+    "2025-10/targets.csv": {
+      "rows": 240,
+      "sha256": "21db398978765ee19816167be7dcf2ff00e1d166e9f9c45bf7b07c623eab4b89"
+    },
+    "2025-11/customers.csv": {
+      "rows": 172,
+      "sha256": "a14e263a9e3d7999440d7cba3d9a0b00bda045e02f7edcc60e8b429c13d7ec1f"
+    },
+    "2025-11/disconnections.csv": {
+      "rows": 258,
+      "sha256": "f5982d2822a2babd944c7fae08f85ce3f0bab1b099b7e52ef71c879debe13eb6"
+    },
+    "2025-11/invoices.csv": {
+      "rows": 22667,
+      "sha256": "89091f04a08d4e1421a288fe342c96ac92ae45c303417c022fbb72af18b8ddcd"
+    },
+    "2025-11/payments.csv": {
+      "rows": 22042,
+      "sha256": "53d34cfe5d4591062d7a5e7722aa44d49d918018eff7a8e78453f7c8082ba2b9"
+    },
+    "2025-11/sales_orders.csv": {
+      "rows": 516,
+      "sha256": "9a95d6f5d19d733513a7a9cad518384b803d899a967af7fbf7af3a48304882fa"
+    },
+    "2025-11/subscriptions.csv": {
+      "rows": 508,
+      "sha256": "2b8c2cc0c3f529e8c9545e3933a89653773ceadfe58afe9b24a1a31640af77d1"
+    },
+    "2025-11/support_tickets.csv": {
+      "rows": 2446,
+      "sha256": "46d752e25c4cc2fe070fce7bf2bf0b3919efd9e130527cc984bb4e42ddfcbed2"
+    },
+    "2025-11/targets.csv": {
+      "rows": 240,
+      "sha256": "4c5f61afc030e564949a2ba1d5a30a737dadd3994702e3f365ad2b4905f4faca"
+    },
+    "2025-12/customers.csv": {
+      "rows": 182,
+      "sha256": "2003d2fd14bf24c3007795bfe5fc9d4fb1fceabbf580c3313f4f13f8462c0594"
+    },
+    "2025-12/disconnections.csv": {
+      "rows": 237,
+      "sha256": "dcd86a535e8afe561ec87ae30a902a72b193be31a8189152458fd1851d37d086"
+    },
+    "2025-12/invoices.csv": {
+      "rows": 22893,
+      "sha256": "a2b8335f6902bb163fd2f95e461366770a103296c0de7ebd45df074691a55c44"
+    },
+    "2025-12/payments.csv": {
+      "rows": 22539,
+      "sha256": "fc90476f43e06930edf009c15562af21946d82f3e00537f14cfd47cde4cb6873"
+    },
+    "2025-12/sales_orders.csv": {
+      "rows": 581,
+      "sha256": "c962e95ed61ddb5f813605be8ac4de828707e1d9c96d94b946cbfd0045407abd"
+    },
+    "2025-12/subscriptions.csv": {
+      "rows": 578,
+      "sha256": "6fb1d8279defe2683d784de6735e9be8e82810b5b2b0b4ac54e860001015e896"
+    },
+    "2025-12/support_tickets.csv": {
+      "rows": 2495,
+      "sha256": "a4c6bfc81b3affb4cbbfb45de3c1b81b779298a0546a6e4d89391e9d33e0c1fb"
+    },
+    "2025-12/targets.csv": {
+      "rows": 240,
+      "sha256": "66c76c1001ebdd4fed59d7021da485028c8bc46aa6393fbf5095db6ccba42cf0"
+    },
+    "2026-01/customers.csv": {
+      "rows": 186,
+      "sha256": "8fdcfbe245cfb9f99d5ac314d01097874de532ea032e381efaa7ba547d5ba8d8"
+    },
+    "2026-01/disconnections.csv": {
+      "rows": 312,
+      "sha256": "a0d1c27b0fe8bca7708bcd62e3fb230c71be9ce5e5441606a44464b38844315e"
+    },
+    "2026-01/invoices.csv": {
+      "rows": 23180,
+      "sha256": "0a2a04d041f5ed596d8dffa173c91a96c9e1faa4fe1a46bde2165ba675d511a4"
+    },
+    "2026-01/payments.csv": {
+      "rows": 22749,
+      "sha256": "33a62abd4713763e2932a12be9c19ea2778c14dc1575f6eb5771ebc0ead448a3"
+    },
+    "2026-01/sales_orders.csv": {
+      "rows": 529,
+      "sha256": "800cf5cc7a0f875e90166d1d6f7d010e235f38d296e44997fbfeddd065dd3ab0"
+    },
+    "2026-01/subscriptions.csv": {
+      "rows": 519,
+      "sha256": "c27f9857193212d3b6de3bdf8786ef91f703cea2a8e6eccb0e4379f1d3a8b86d"
+    },
+    "2026-01/support_tickets.csv": {
+      "rows": 2446,
+      "sha256": "17f6df8f3a46fc6fad8d51980132e0ab574db0e4f4ba49b73df51aee0b0ec1e2"
+    },
+    "2026-01/targets.csv": {
+      "rows": 240,
+      "sha256": "cea7f20a31bd857ae4a19332acebcd525e6592fbd3cc5bb6596929338889db0d"
+    },
+    "2026-02/customers.csv": {
+      "rows": 144,
+      "sha256": "a12466b69fe9d749597ae386c66d7891b4368eea27bba6d468d82da69c884651"
+    },
+    "2026-02/disconnections.csv": {
+      "rows": 321,
+      "sha256": "04d4b9bd80db0b990324be92c757458f40c1163a3ba93470cf35b8fda039b761"
+    },
+    "2026-02/invoices.csv": {
+      "rows": 23366,
+      "sha256": "77ded25683e71818d97c5d0b8fa458b1a4941a6a80435f7fc0a00ef65a5058e7"
+    },
+    "2026-02/payments.csv": {
+      "rows": 22449,
+      "sha256": "449bea7b9f51d96ed358c49e22b1d2406784c02cddc4933caa81eab3a77a56bd"
+    },
+    "2026-02/sales_orders.csv": {
+      "rows": 444,
+      "sha256": "0be2f99f43d177fa710dcc5e90020fd3dca47378c93c8d17d8781a2067ff6297"
+    },
+    "2026-02/subscriptions.csv": {
+      "rows": 437,
+      "sha256": "2c737e2cf1531e6337bc61d9a14b218f569c53759970c7528386099eee6ee541"
+    },
+    "2026-02/support_tickets.csv": {
+      "rows": 2513,
+      "sha256": "61a3d991261984763054796e150d098ea94869475e539c599bbfede9660bd2ca"
+    },
+    "2026-02/targets.csv": {
+      "rows": 240,
+      "sha256": "27b441eb1f896c60831ddc133f7140fbeb9f0d84c96f3208368d113b8a5c178e"
+    },
+    "2026-03/customers.csv": {
+      "rows": 208,
+      "sha256": "56c8b7b4b82d388568a3e1c18ce2a43698b599261e1194eb37b26bfaf5c83dab"
+    },
+    "2026-03/disconnections.csv": {
+      "rows": 284,
+      "sha256": "d5cef5fa1c0e9274004af817879e178904062803774ff740754b89498d5aa6b4"
+    },
+    "2026-03/invoices.csv": {
+      "rows": 23464,
+      "sha256": "9a477e591d1c7653f0d8b1af40b293c33a02da0a80d2ff7b3bded333eb0a93ad"
+    },
+    "2026-03/payments.csv": {
+      "rows": 23423,
+      "sha256": "c1e2b90f0266952e8c5ea90ebf6f161887a69472f2be507c7c43c6ea340d6baf"
+    },
+    "2026-03/sales_orders.csv": {
+      "rows": 566,
+      "sha256": "5e15cbc7e8b358334afe147963296ee3ed55072985f285c76554547c01d2a522"
+    },
+    "2026-03/subscriptions.csv": {
+      "rows": 563,
+      "sha256": "95b40a51cbac4bb0ebda2b7c51e173e3941e2bbeb3aeff55408d8a0c06773b6f"
+    },
+    "2026-03/support_tickets.csv": {
+      "rows": 2495,
+      "sha256": "6ec1970c9bc595b9a30f72f4a29bd3b78fb0290428155a358fa4fcf0eef132e6"
+    },
+    "2026-03/targets.csv": {
+      "rows": 240,
+      "sha256": "f0ee3674b6b4e6da17e21bbcda4e6393b75411d8934da51568c0a5ea1b72d1fa"
+    },
+    "2026-04/customers.csv": {
+      "rows": 135,
+      "sha256": "695994152dced91ad2d556c1886a89cac86893d12b5509efd092685ee83ad4d5"
+    },
+    "2026-04/disconnections.csv": {
+      "rows": 213,
+      "sha256": "ae0828f099eb599cdc70b738ce11d7686f8649f94b380f7665d96da6e63dedd2"
+    },
+    "2026-04/invoices.csv": {
+      "rows": 23725,
+      "sha256": "0bf9c05b35c34a04b5551b22a495963ae6198f064d9daa376dbc0d9132112d24"
+    },
+    "2026-04/payments.csv": {
+      "rows": 23127,
+      "sha256": "3cc54d3c4571f71313239a035ef64eb7c96fce0214a878ea999dcad9dc46bb3c"
+    },
+    "2026-04/sales_orders.csv": {
+      "rows": 397,
+      "sha256": "200677a1f275ea14530d94e13a3a96afbc96a6f48c04d811a8c11fc7de248af1"
+    },
+    "2026-04/subscriptions.csv": {
+      "rows": 396,
+      "sha256": "ca480595945df0e72afafa6ec4fdaa81f9951b559577822e8c035d4b7dc280dc"
+    },
+    "2026-04/support_tickets.csv": {
+      "rows": 2582,
+      "sha256": "85f70d2cfa6c808118420c62081e31f1a50df9ccb2c870a542889e6d24a63b02"
+    },
+    "2026-04/targets.csv": {
+      "rows": 240,
+      "sha256": "22ec72bc91e924a2509801fa7bc141f0c4a7908175c53a468905b5456c3b228d"
+    },
+    "2026-05/customers.csv": {
+      "rows": 183,
+      "sha256": "dd5cad0d768b0bbe446b4b9ea4808f5115cfa42e104f9039f387d8f49d83b10a"
+    },
+    "2026-05/disconnections.csv": {
+      "rows": 236,
+      "sha256": "86736a8032ae96acd76664e4f345d08571cc6c8ade553264fdaf5b639a4d9ad1"
+    },
+    "2026-05/invoices.csv": {
+      "rows": 23889,
+      "sha256": "fc63f49fb5ce7c62e22711f18492e561418f4c3dea9fdae73c22dcbdf70f27da"
+    },
+    "2026-05/payments.csv": {
+      "rows": 23569,
+      "sha256": "589b2141d9525f3a4532e34dee63dac2690b32cb8a3e434599ccf3117070f56d"
+    },
+    "2026-05/sales_orders.csv": {
+      "rows": 481,
+      "sha256": "5a55e76d2e48d77b765be1f837e1c8922608d4b3f6860b4d5adf047456edd8ed"
+    },
+    "2026-05/subscriptions.csv": {
+      "rows": 477,
+      "sha256": "66901529a685a2d61bfbfd50d0a1f206a704d3dae571f269397905f588890eea"
+    },
+    "2026-05/support_tickets.csv": {
+      "rows": 2510,
+      "sha256": "d0789b056047c7b2d04a379a137bf08b6b15a0efd43c27a1892daf5cc8ba7644"
+    },
+    "2026-05/targets.csv": {
+      "rows": 240,
+      "sha256": "549308cbbaf16eeb6ef64d125934bd42ca97bac13e77a260628d8e35a18bd870"
+    },
+    "2026-06/customers.csv": {
+      "rows": 168,
+      "sha256": "a0866a662d153b2a87b031b9ac91aa8a6b2939a5695fb3ae9ba146e7994f8f03"
+    },
+    "2026-06/disconnections.csv": {
+      "rows": 229,
+      "sha256": "f08b9025318a5aacdc1a178605aba7e1d63b75af21eedaf7e37e5ca96622dd1e"
+    },
+    "2026-06/invoices.csv": {
+      "rows": 24119,
+      "sha256": "eab8f32d18a5da4805c4fba4df6668728eb2e4ee7f9ed3971f8c7c4defd43399"
+    },
+    "2026-06/payments.csv": {
+      "rows": 23461,
+      "sha256": "2739554ed99d306481a6e6f1258b095d05f61705cae740a7034805382be87a74"
+    },
+    "2026-06/sales_orders.csv": {
+      "rows": 505,
+      "sha256": "f3dc38eca0ffc297b22ab9b2863f89b5b1917d7da297a2593a7f39f2c8b93007"
+    },
+    "2026-06/subscriptions.csv": {
+      "rows": 500,
+      "sha256": "7b7a150ce83f6fa477e38ad84415e0d57209fee5e1969d1f0952a5d0b218aa2a"
+    },
+    "2026-06/support_tickets.csv": {
+      "rows": 2552,
+      "sha256": "514c3b745bf80f25b1519c75519371e85d91f5483ebe91e3733046062e259239"
+    },
+    "2026-06/targets.csv": {
+      "rows": 240,
+      "sha256": "21d7dde67036b07ebf15f163eaf741e51bd8433c51bdb6d9a8d3614e935a1ffd"
+    },
+    "2026-07/customers.csv": {
+      "rows": 199,
+      "sha256": "832869cf4f6e6895befd5f7cfb37fa1e2b6b5e22f26e20655b934e6d91c3cc12"
+    },
+    "2026-07/disconnections.csv": {
+      "rows": 244,
+      "sha256": "f1b10ec1a21d30660dce6dc5c7315507da002bffc2efa7d3fa037313dbc25445"
+    },
+    "2026-07/invoices.csv": {
+      "rows": 24378,
+      "sha256": "7a28eb0db9626531a1948552b848356ff3df417b7717460c69beca0c1c12540f"
+    },
+    "2026-07/payments.csv": {
+      "rows": 23992,
+      "sha256": "db9e22dc1a482e37e98731087cd33e39cf9791afc2d4cea10669495876ea1ab3"
+    },
+    "2026-07/sales_orders.csv": {
+      "rows": 520,
+      "sha256": "91aa39e761d3330c9d5c36d4aa229843a0ff1ee504dac6eba752765400f1e82c"
+    },
+    "2026-07/subscriptions.csv": {
+      "rows": 519,
+      "sha256": "f095b0cd0ef73de8a7fa7ea54c9dad7e42612456784e20cc91b10b4cd569c9c5"
+    },
+    "2026-07/support_tickets.csv": {
+      "rows": 2578,
+      "sha256": "7cb4303f2d3cb54f92d36a97a1b5c8f4fa60d60d2684a38cfe00b86b82e9e464"
+    },
+    "2026-07/targets.csv": {
+      "rows": 240,
+      "sha256": "bb2785e49beae49f522a7988b92f645cfe2f58d85768d89f635baa7420491783"
+    },
+    "2026-08/customers.csv": {
+      "rows": 165,
+      "sha256": "7fe6ef74eae10ab0597025e23aca1b70d251af88704a0fdd4cd26fd8a53f9e19"
+    },
+    "2026-08/disconnections.csv": {
+      "rows": 268,
+      "sha256": "665389e105b5798fe6349b9aad40c12900671a036be4d6df1713f2bc79cace1f"
+    },
+    "2026-08/invoices.csv": {
+      "rows": 24625,
+      "sha256": "b6001c2a3c753d489a8d9833d929ea21ed8eb8718757a46a92d6de38fe929ce4"
+    },
+    "2026-08/payments.csv": {
+      "rows": 24139,
+      "sha256": "da35e8d2532daada5b0e25e98c92a1cca4d1dc1a5d5bd009ccc90ce6176a9368"
+    },
+    "2026-08/sales_orders.csv": {
+      "rows": 443,
+      "sha256": "2b20856892019ec11b42c403fac91c96ef4f7e887f8e15cf6809fc0fbd2311f8"
+    },
+    "2026-08/subscriptions.csv": {
+      "rows": 441,
+      "sha256": "ceca9958a8b5487093a00f757b5ca0b569edd781e0e7afe5925ec30633412e0e"
+    },
+    "2026-08/support_tickets.csv": {
+      "rows": 2517,
+      "sha256": "1e6454791fb57de8ada2fc27141e45934e1a87d8271d38f88eed4da8ca20311f"
+    },
+    "2026-08/targets.csv": {
+      "rows": 240,
+      "sha256": "b4e4846de671cf023169916bb45cbd145ca5b5b0fc366b421dfe7a57f723f2bc"
+    },
+    "2026-09/customers.csv": {
+      "rows": 171,
+      "sha256": "383ecb9c243a3a757a89bdab322bcc670f9fedfa59fbd05319a9175c50c6bf71"
+    },
+    "2026-09/disconnections.csv": {
+      "rows": 253,
+      "sha256": "5b52a85f401f0cbe96f3ba15b47a6c653d8cb653c2d78405e71959bd5b8f5abf"
+    },
+    "2026-09/invoices.csv": {
+      "rows": 24781,
+      "sha256": "06dcd44d2550a2756d3e81c214b9f1072d9780532f470d959994c929e7e697b4"
+    },
+    "2026-09/payments.csv": {
+      "rows": 23938,
+      "sha256": "6e0b8f4aedd9ef2a1f967bec16e8842c61c68c8b4d3cbdb6ec7d32dd1a0c445e"
+    },
+    "2026-09/sales_orders.csv": {
+      "rows": 527,
+      "sha256": "b738ab1ecfaea610f04b4e4bdf106f9b9aebdbfd5da168eb4ef7b1f1b8df1b53"
+    },
+    "2026-09/subscriptions.csv": {
+      "rows": 519,
+      "sha256": "121c6cd22a3020f6fa6a767802ddd0dcddf64024e1284117bf19434b0448a648"
+    },
+    "2026-09/support_tickets.csv": {
+      "rows": 2656,
+      "sha256": "779a6fb8d4d3ac99aad4143133ad07b218182c32e73c618bf947265739213b94"
+    },
+    "2026-09/targets.csv": {
+      "rows": 240,
+      "sha256": "38b01fe50136421ae7d4effd4284bb7186e879b4a199ae88238e2664829e6233"
+    },
+    "2026-10/customers.csv": {
+      "rows": 187,
+      "sha256": "f4b06680af160300a6d92b6fb1971c99015c0f63d824f84636f40964317a5ef0"
+    },
+    "2026-10/disconnections.csv": {
+      "rows": 224,
+      "sha256": "4ae492a5d3dc88ceead9dbdeedc72f2afe78ee7e9f74e5bfdefced39a1392457"
+    },
+    "2026-10/invoices.csv": {
+      "rows": 25005,
+      "sha256": "92bc4ec8759fe3693852935709794c873732371d702f65b918eeb50c7a23596d"
+    },
+    "2026-10/payments.csv": {
+      "rows": 24083,
+      "sha256": "a7a59e122b4e4f0438671f6fb98368083b5e358c651139ff72c6ffada0734047"
+    },
+    "2026-10/sales_orders.csv": {
+      "rows": 616,
+      "sha256": "760d0d576194d53a65538a4e619e5eacfe20bee272cd0dde389a0f06995826c8"
+    },
+    "2026-10/subscriptions.csv": {
+      "rows": 605,
+      "sha256": "56fde239a2dd28eaab7882649521be44e080e999371dbed96df85049fb2300ec"
+    },
+    "2026-10/support_tickets.csv": {
+      "rows": 2642,
+      "sha256": "46a093c755570b7518fa0bd75f48de5e1e0d7219c1cbcf8fec10b6d1891c22a6"
+    },
+    "2026-10/targets.csv": {
+      "rows": 240,
+      "sha256": "26e502aa9d78140e8789a025527b4617efd72ec339ed70b52cad854d3bb8bff5"
+    },
+    "2026-11/customers.csv": {
+      "rows": 199,
+      "sha256": "a46421a657d875ab318d3baa66257ef016e3211d722c51eae9a0a3acec81f82b"
+    },
+    "2026-11/disconnections.csv": {
+      "rows": 254,
+      "sha256": "256e2ee51765c72f9f94698ca273c92fedf9e54fdd2e9b19048774c3590e724d"
+    },
+    "2026-11/invoices.csv": {
+      "rows": 25332,
+      "sha256": "9c079f2d684b0cbf78b39961a0cb1ebbd47ad3ce90647a54044344d203f7fbb8"
+    },
+    "2026-11/payments.csv": {
+      "rows": 25144,
+      "sha256": "d9889d99e013445c7daeb4214974d8a44df422c16265e7d3160178c3708700a8"
+    },
+    "2026-11/sales_orders.csv": {
+      "rows": 561,
+      "sha256": "541ced648e3026c75a17d79ac5202d8e343e249fc36f19a1e34b0d4aaa54c25f"
+    },
+    "2026-11/subscriptions.csv": {
+      "rows": 556,
+      "sha256": "dc224108a46b68e946ea24d1a4ea7df25ff9e23679747d5162734e6435ce54ef"
+    },
+    "2026-11/support_tickets.csv": {
+      "rows": 2639,
+      "sha256": "b70ec9b9ddf8941197ba406c92679b450b522f20db27e693afcb44684154e708"
+    },
+    "2026-11/targets.csv": {
+      "rows": 240,
+      "sha256": "e4ea5d5ec8c263ada97d40c31ebba0fd230146460bf2c2c2bc5fce12b2448618"
+    },
+    "reference/account_managers.csv": {
+      "rows": 60,
+      "sha256": "9ef4cc60e35a15881e921d2bd7e2b208d9f0d54ba6ba80d901cf4c7dc95e14b9"
+    },
+    "reference/campaigns.csv": {
+      "rows": 3,
+      "sha256": "e8f613a208a8be2b827e424bb1aa342ffc681f1ee4246f48b7ee49c933c6f302"
+    },
+    "reference/channel_partners.csv": {
+      "rows": 30,
+      "sha256": "995f309e07eeba57133e37d178a17995aa8f9d6f70b8f823f9bea97eb73dc112"
+    },
+    "reference/geography.csv": {
+      "rows": 25,
+      "sha256": "8eace2f7a4abe31b57970005204c318201a5f5ed49eaeba23f248e8ef32c99ef"
+    },
+    "reference/products.csv": {
+      "rows": 4,
+      "sha256": "ffc4aab9d98f6aa570eca28904b0224aa78ce3638188ab3ab327b5d6b1ba103f"
+    }
+  },
+  "messy_rows": {
+    "customers.district_name_variants": 304,
+    "payments.duplicate_rows": 5269,
+    "payments.late_october_rows_in_november_file": 487,
+    "payments.text_amounts": 10538,
+    "payments.zero_or_negative_amounts": 527,
+    "sales_orders.day_first_dates": 235,
+    "sales_orders.duplicate_rows": 117,
+    "sales_orders.missing_account_manager": 117,
+    "support_tickets.orphan_customer_ids": 60
+  },
+  "seed": 2,
+  "total_rows": 1207841
+}
