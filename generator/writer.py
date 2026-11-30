@@ -21,7 +21,14 @@ from generator.schema import MONTHLY_FILES, REFERENCE_FILES
 MANIFEST_NAME = "manifest.json"
 
 
-def write_raw_files(tables: Mapping[str, pd.DataFrame], out_dir: Path) -> dict:
+FILE_DATE_COLUMN = "_file_date"  # optional override for the month folder of a row
+
+
+def write_raw_files(
+    tables: Mapping[str, pd.DataFrame],
+    out_dir: Path,
+    messy_counts: Mapping[str, int] | None = None,
+) -> dict:
     """Write every table that is present and return the manifest."""
     _prepare_output_dir(out_dir)
     files: dict[str, dict[str, int | str]] = {}
@@ -37,7 +44,8 @@ def write_raw_files(tables: Mapping[str, pd.DataFrame], out_dir: Path) -> dict:
             continue
         table = tables[name]
         exported = table.loc[:, list(spec.columns)]
-        folder_of_row = _folder_for_dates(table[spec.date_column])
+        date_source = FILE_DATE_COLUMN if FILE_DATE_COLUMN in table else spec.date_column
+        folder_of_row = _folder_for_dates(table[date_source])
         parts = {folder: part for folder, part in exported.groupby(folder_of_row, sort=True)}
         for folder in month_folders:
             # Every month gets every file, header-only when there are no rows.
@@ -49,6 +57,7 @@ def write_raw_files(tables: Mapping[str, pd.DataFrame], out_dir: Path) -> dict:
         "seed": config.SEED,
         "total_rows": sum(int(entry["rows"]) for entry in files.values()),
         "files": files,
+        "messy_rows": dict(messy_counts or {}),
     }
     (out_dir / MANIFEST_NAME).write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
@@ -76,8 +85,8 @@ def _folder_for_dates(dates: pd.Series) -> pd.Series:
     """Month folder per row; anything before the window goes to the first month."""
     months = dates.dt.to_period("M").dt.to_timestamp()
     first, last = pd.Timestamp(config.START_MONTH), pd.Timestamp(config.END_MONTH)
-    if (months > last).any():
-        raise ValueError(f"Rows dated after {config.END_MONTH} in column {dates.name!r}.")
+    if months.isna().any() or (months > last).any():
+        raise ValueError(f"Missing dates or dates after {config.END_MONTH} in {dates.name!r}.")
     return months.where(months >= first, first).dt.strftime("%Y-%m")
 
 

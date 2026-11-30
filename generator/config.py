@@ -177,9 +177,8 @@ CAMPAIGNS: tuple[Campaign, ...] = (
 )
 
 # How much a running campaign lifts sales of its product (1.0 = no effect).
-CAMPAIGN_SALES_LIFT = {"CMP01": 1.10, "CMP02": 1.12, "CMP03": 1.15}
-# How much a campaign lifts wireless-to-fibre upgrades; none by default.
-CAMPAIGN_UPGRADE_LIFT: dict[str, float] = {}
+# Upgrade lifts are set with the planted events below.
+CAMPAIGN_SALES_LIFT = {"CMP01": 1.10, "CMP02": 1.12, "CMP03": 1.10}
 
 # ---------------------------------------------------------------------------
 # Monthly simulation: demand and sales
@@ -312,3 +311,75 @@ CHEQUE_EXTRA_DAYS = 3  # cheques take longer to clear
 # ---------------------------------------------------------------------------
 
 TARGET_STRETCH = 1.05  # targets sit 5% above the planned run-rate
+
+# ---------------------------------------------------------------------------
+# Planted business events: the analysis in later phases must find these
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class PartnerExit:
+    district_code: str
+    last_day: date  # last day of the partnership
+    sales_factor: float  # sales capacity its account managers keep afterwards
+
+
+# 1. The Kurunegala partner stops working with NexaTel Lanka after June 2026.
+#    Its account managers stay on but sell directly, at a fraction of the volume.
+PARTNER_EXIT = PartnerExit("KRN", date(2026, 6, 30), 0.2)
+
+
+@dataclass(frozen=True)
+class CompetitorLaunch:
+    start: date
+    district_codes: tuple[str, ...]
+    product_code: str
+    churn_lift: float  # churn multiplier on that product there
+    reason_lift: float  # weight multiplier on the "Competitor offer" reason
+    sales_factor: float  # appeal of new sales of that product there
+
+
+# 2. A rival fibre offer launches in Galle and Matara in August 2026.
+COMPETITOR_LAUNCH = CompetitorLaunch(date(2026, 8, 1), ("GLL", "MTR"), "BFIB", 7.0, 15.0, 0.4)
+
+
+@dataclass(frozen=True)
+class CollectionSlowdown:
+    province_code: str
+    first_invoice_month: date
+    last_invoice_month: date
+    slip_share: float  # share of invoices paid much later than the customer's habit
+    extra_days: tuple[int, int]  # (fewest, most) extra days for those invoices
+
+
+# 3. Eastern Province payments slow down for invoices from September to November 2026.
+COLLECTION_SLOWDOWN = CollectionSlowdown("EP", date(2026, 9, 1), date(2026, 11, 1), 0.15, (25, 60))
+
+# 4. The Fibre Upgrade campaign (CMP03) pulls many wireless customers onto fibre.
+CAMPAIGN_UPGRADE_LIFT = {"CMP03": 2.8}
+
+# ---------------------------------------------------------------------------
+# Messy raw data: applied to the written files only, after validation
+# ---------------------------------------------------------------------------
+
+# Share of rows affected by each rule.
+MESSY_RATES = {
+    "duplicate_orders": 0.01,
+    "duplicate_payments": 0.01,
+    "district_variants": 0.02,
+    "missing_account_manager": 0.01,
+    "day_first_dates": 0.02,
+    "text_amounts": 0.02,
+    "bad_amounts": 0.001,
+    "late_october_payments": 0.02,
+    "orphan_tickets": 0.001,
+}
+
+# Common misspellings typed into the customer district field.
+DISTRICT_TYPOS = {
+    "Colombo": "Colmbo", "Gampaha": "Gampha", "Kalutara": "Kaluthara", "Kandy": "Kandi",
+    "Nuwara Eliya": "Nuwaraeliya", "Galle": "Gale", "Matara": "Mathara",
+    "Hambantota": "Hambanthota", "Jaffna": "Jafna", "Batticaloa": "Batticalo",
+    "Trincomalee": "Trincomali", "Kurunegala": "Kurunagala", "Anuradhapura": "Anuradapura",
+    "Polonnaruwa": "Polonaruwa", "Monaragala": "Moneragala", "Ratnapura": "Rathnapura",
+}

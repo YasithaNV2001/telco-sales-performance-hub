@@ -67,7 +67,7 @@ def _channel_partners(rng: np.random.Generator) -> pd.DataFrame:
     stems = rng.permutation(np.array(names.PARTNER_NAME_STEMS))[:count]
     kinds = rng.choice(names.PARTNER_NAME_TYPES, size=count)
     first_start, last_start = config.PARTNER_START_RANGE
-    return pd.DataFrame(
+    partners = pd.DataFrame(
         {
             "partner_id": [f"P{number:02d}" for number in range(1, count + 1)],
             "partner_name": [f"{stem} {kind} (Pvt) Ltd" for stem, kind in zip(stems, kinds)],
@@ -76,6 +76,10 @@ def _channel_partners(rng: np.random.Generator) -> pd.DataFrame:
             "end_date": pd.Series(pd.NaT, index=range(count), dtype="datetime64[s]"),
         }
     )
+    # Planted event 1: the partner in the exit district ends its partnership.
+    leaving = partners.index[partners["district_code"] == config.PARTNER_EXIT.district_code][:1]
+    partners.loc[leaving, "end_date"] = pd.Timestamp(config.PARTNER_EXIT.last_day)
+    return partners
 
 
 def _account_managers(partners: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:

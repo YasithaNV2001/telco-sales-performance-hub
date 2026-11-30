@@ -80,7 +80,11 @@ class _Simulation:
             name: stream(f"simulation.{name}")
             for name in ("churn", "tickets", "upgrades", "cross_sell", "sign_ups")
         }
-        self.skill = reference.account_managers.set_index("account_manager_id")["skill"]
+        managers = reference.account_managers.merge(
+            reference.channel_partners[["partner_id", "end_date"]], on="partner_id"
+        ).set_index("account_manager_id")
+        self.skill = managers["skill"]
+        self.partner_end = managers["end_date"]  # NaT while the partner is active
         self.managers_by_district = reference.account_managers_by_district()
 
         self.customers = customers.assign(
@@ -139,6 +143,7 @@ class _Simulation:
         product = subs["product_code"].to_numpy()
         recent_tickets = self._recent_tickets()[positions]
         after_rise = self._after_price_rise(product, subs["start_date"].to_numpy(), month)
+        competitor = self._competitor_hit(subs["customer_id"], product, month)
 
         hazard = (
             _mapped(config.BASE_CHURN, product)
@@ -146,6 +151,7 @@ class _Simulation:
             * _mapped(config.SEGMENT_CHURN, segment)
             * np.minimum(1 + config.TICKET_CHURN_LIFT * recent_tickets, config.TICKET_CHURN_CAP)
             * np.where(after_rise, config.PRICE_RISE_CHURN_LIFT, 1.0)
+            * np.where(competitor, config.COMPETITOR_LAUNCH.churn_lift, 1.0)
         )
         leaving = rng.random(len(positions)) < hazard
 
@@ -156,7 +162,8 @@ class _Simulation:
                     random_dates(rng, month.start, month.end, int(leaving.sum()))
                 ),
                 "reason": self._churn_reasons(
-                    segment[leaving], recent_tickets[leaving], after_rise[leaving], rng
+                    segment[leaving], recent_tickets[leaving], after_rise[leaving],
+                    competitor[leaving], rng,
                 ),
             }
         )
@@ -202,6 +209,7 @@ class _Simulation:
         segment: np.ndarray,
         recent_tickets: np.ndarray,
         after_rise: np.ndarray,
+        competitor: np.ndarray,
         rng: np.random.Generator,
     ) -> np.ndarray:
         reasons = list(config.CHURN_REASONS)
@@ -210,6 +218,7 @@ class _Simulation:
         weights[recent_tickets >= 2, column["Service quality"]] *= config.SERVICE_REASON_LIFT
         weights[after_rise, column["Price"]] *= config.PRICE_REASON_LIFT
         weights[segment == "Micro", column["Business closed"]] *= config.MICRO_CLOSURE_LIFT
+        weights[competitor, column["Competitor offer"]] *= config.COMPETITOR_LAUNCH.reason_lift
         return np.array(reasons, dtype=object)[_draw_per_row(weights, rng)]
 
     def _after_price_rise(
@@ -298,6 +307,7 @@ class _Simulation:
             * self._seller_capacity(subs["customer_id"], month)
             * month.demand
             * campaign_lift("BFIB", month.start, upgrades=True)
+            * self._fibre_appeal(subs["customer_id"], month)
         )
         moving = rng.random(len(positions)) < chance
         dates = random_dates(rng, month.start, month.end, int(moving.sum()))
@@ -349,7 +359,7 @@ class _Simulation:
                 fibre_share = _mapped(
                     {s: h["fibre_share"] for s, h in config.NEW_CUSTOMER_HOLDINGS.items()},
                     segment[buying],
-                )
+                ) * self._fibre_appeal(customer_ids[buying], month)
                 products.append(np.where(rng.random(int(buying.sum())) < fibre_share, "BFIB", "BWBB"))
             else:
                 products.append(np.full(int(buying.sum()), offer, dtype=object))
@@ -391,7 +401,9 @@ class _Simulation:
             return np.minimum(base * campaign_lift(product, month.start), 1.0)
 
         has_broadband = rng.random(count) < chance("broadband", "BFIB")
-        on_fibre = rng.random(count) < chance("fibre_share", "BFIB")
+        on_fibre = rng.random(count) < chance("fibre_share", "BFIB") * self._fibre_appeal(
+            new["customer_id"], month
+        )
         has_tv = rng.random(count) < chance("BTV", "BTV")
         has_mobile = rng.random(count) < chance("CMOB", "CMOB")
         has_broadband |= ~(has_broadband | has_tv | has_mobile)  # every new customer buys something
@@ -469,8 +481,30 @@ class _Simulation:
     # -- helpers ---------------------------------------------------------------
 
     def _capacity(self, month: Month) -> pd.Series:
-        """How much each account manager can sell this month (1.0 = typical)."""
-        return self.skill.copy()
+        """How much each account manager can sell this month (1.0 = typical).
+
+        Planted event 1: after their partner leaves, its account managers keep
+        only a fraction of their sales capacity.
+        """
+        capacity = self.skill.copy()
+        partner_gone = (self.partner_end < month.start).to_numpy()  # NaT compares as False
+        capacity[partner_gone] *= config.PARTNER_EXIT.sales_factor
+        return capacity
+
+    def _competitor_hit(self, customer_ids: object, product: np.ndarray, month: Month) -> np.ndarray:
+        """Planted event 2: subscriptions exposed to the rival fibre offer."""
+        launch = config.COMPETITOR_LAUNCH
+        if month.start < pd.Timestamp(launch.start):
+            return np.zeros(len(product), dtype=bool)
+        district = self._customer_column(customer_ids, "district_code")
+        return (product == launch.product_code) & np.isin(district, launch.district_codes)
+
+    def _fibre_appeal(self, customer_ids: object, month: Month) -> np.ndarray:
+        """Chance multiplier for selling fibre; lower where the rival offer runs."""
+        district = self._customer_column(customer_ids, "district_code")
+        launch = config.COMPETITOR_LAUNCH
+        exposed = np.isin(district, launch.district_codes) & (month.start >= pd.Timestamp(launch.start))
+        return np.where(exposed, launch.sales_factor, 1.0)
 
     def _seller_capacity(self, customer_ids: object, month: Month) -> np.ndarray:
         managers = self._customer_column(customer_ids, "account_manager_id")

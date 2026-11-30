@@ -25,7 +25,7 @@ REFERENCE_FILES: dict[str, tuple[str, ...]] = {
 
 @dataclass(frozen=True)
 class MonthlyFile:
-    date_column: str  # decides which month folder a row is written to
+    date_column: str  # decides the month folder, unless a row carries `_file_date`
     columns: tuple[str, ...]
 
 

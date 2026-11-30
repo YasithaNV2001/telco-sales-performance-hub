@@ -56,6 +56,7 @@ def build_payments(invoices: pd.DataFrame, customers: pd.DataFrame) -> pd.DataFr
 
     pays = rng.random(len(invoices)) >= never_pays
     delay = rng.integers(fastest, slowest + 1) + np.where(method == "Cheque", config.CHEQUE_EXTRA_DAYS, 0)
+    delay += _slowdown_delay(invoices, customers, rng)
     paid_on = invoices["invoice_date"].to_numpy() + delay.astype("timedelta64[D]")
     received = pays & (paid_on <= DATA_END.to_datetime64())
 
@@ -70,6 +71,26 @@ def build_payments(invoices: pd.DataFrame, customers: pd.DataFrame) -> pd.DataFr
     ).sort_values(["payment_date", "invoice_id"], kind="stable", ignore_index=True)
     payments.insert(0, "payment_id", format_ids("PAY", 1, len(payments), width=7))
     return payments
+
+
+def _slowdown_delay(
+    invoices: pd.DataFrame, customers: pd.DataFrame, rng: np.random.Generator
+) -> np.ndarray:
+    """Planted event 3: extra days for some invoices in the slowed-down province."""
+    slowdown = config.COLLECTION_SLOWDOWN
+    province = {d.code: d.province_code for d in config.DISTRICTS}
+    customer_province = customers.set_index("customer_id")["district_code"].map(province)
+    in_province = (
+        customer_province.loc[invoices["customer_id"].to_numpy()].to_numpy() == slowdown.province_code
+    )
+    invoice_day = invoices["invoice_date"]
+    in_period = (
+        (invoice_day >= pd.Timestamp(slowdown.first_invoice_month))
+        & (invoice_day <= pd.Timestamp(slowdown.last_invoice_month))
+    ).to_numpy()
+    slips = in_province & in_period & (rng.random(len(invoices)) < slowdown.slip_share)
+    fewest, most = slowdown.extra_days
+    return np.where(slips, rng.integers(fewest, most + 1, size=len(invoices)), 0)
 
 
 def _payment_habits(customers: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:

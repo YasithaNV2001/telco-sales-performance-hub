@@ -14,6 +14,7 @@ from pathlib import Path
 from generator import config
 from generator.accounts import build_opening_position
 from generator.billing import build_invoices, build_payments
+from generator.make_messy import make_messy
 from generator.reference import build_reference
 from generator.simulate import simulate
 from generator.targets import build_targets
@@ -52,13 +53,15 @@ def main() -> None:
         "disconnections": history.disconnections,
         "support_tickets": history.support_tickets,
     }
-    validate(tables)
+    validate(tables)  # the clean data must pass before any mess is added
 
-    manifest = write_raw_files(tables, args.out_dir)
-    for name, table in tables.items():
+    raw_tables, messy_counts = make_messy(tables)
+    manifest = write_raw_files(raw_tables, args.out_dir, messy_counts)
+    for name, table in raw_tables.items():
         log.info("%-18s %10s rows", name, f"{len(table):,}")
     log.info("%-18s %10s rows in %d files -> %s", "total",
              f"{manifest['total_rows']:,}", len(manifest["files"]), args.out_dir)
+    log.info("messy rows: %s", ", ".join(f"{rule} {count}" for rule, count in messy_counts.items()))
 
 
 if __name__ == "__main__":
