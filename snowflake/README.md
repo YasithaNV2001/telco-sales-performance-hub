@@ -6,6 +6,10 @@ SQL for the `TELCO_DB` warehouse, numbered in the order it runs. Run each script
 | --- | --- |
 | `01_setup.sql` | Spending cap, `TELCO_WH` warehouse, `TELCO_DB` database with four layers, `TELCO_DEV` role |
 | `02_service_user.sql` | `SVC_TELCO` service user with key-pair login, used by Python and Power BI |
+| `03_raw_objects.sql` | CSV and JSON file formats, the `RAW.LANDING` stage, one raw table per file type, and `RAW.MANIFEST` |
+| `04_raw_reconcile.sql` | `RAW.LOAD_RECONCILIATION` view: every delivered file's row count compared with the manifest |
+
+In Snowsight, **Ctrl+Shift+Enter** runs the whole file; **Ctrl+Enter** runs only the statement under the cursor.
 
 ## Layers
 
@@ -54,3 +58,16 @@ python -m scripts.test_connection
 ```
 
 It prints the session's user, role, warehouse and database, and checks each against `.env`. If login fails, compare the key fingerprint it prints with `RSA_PUBLIC_KEY_FP` from `DESC USER SVC_TELCO`.
+
+## Loading the raw files
+
+After `03_raw_objects.sql`, load the files produced by `python -m generator.generate`:
+
+```bash
+python -m scripts.load_raw                   # reference files + Dec 2024 to Oct 2026
+python -m scripts.load_raw --month 2026-11   # the held-back month, loaded later as an update
+```
+
+Before uploading, the loader checks every file against the manifest (file names, SHA-256 and the field count of every row) and every header against its raw table. It then uploads each month folder to `@RAW.LANDING` and runs one `COPY INTO` per table. Snowflake remembers which files each table has loaded, so running the loader again loads nothing twice.
+
+Raw tables store every value as text, exactly as delivered, plus three audit columns: `_SOURCE_FILE`, `_FILE_ROW` and `_LOADED_AT`. Then run `04_raw_reconcile.sql`: every table should show `OK`.
