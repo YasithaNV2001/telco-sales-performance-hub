@@ -12,6 +12,8 @@ SQL for the `TELCO_DB` warehouse, numbered in the order it runs. Run each script
 | `06_dq_checks.sql` | `CLEAN.DQ_RESULTS`: one row per data quality check per run, and a per-table row reconciliation |
 | `07_marts.sql` | The MART star schema: 7 dimensions and 6 facts, built in full from CLEAN |
 | `08_kpi_views.sql` | Monthly KPIs per account manager and product, and at every level of the sales hierarchy (`GROUP BY ROLLUP`) |
+| `09_commission.sql` | Commission settings tables and `COMMISSION_MONTHLY`: one row per account manager per month |
+| `10_campaign.sql` | `CAMPAIGN_RESULTS`: each campaign against the months just before it |
 
 In Snowsight, **Ctrl+Shift+Enter** runs the whole file; **Ctrl+Enter** runs only the statement under the cursor.
 
@@ -107,3 +109,18 @@ Every fact carries an account manager, and `DIM_ACCOUNT_MANAGER` holds the whole
 | Productivity | Orders per account manager |
 
 `KPI_HIERARCHY_MONTH` produces every level (account manager, partner, district, province, all regions) from one `GROUP BY ROLLUP`, computing each ratio from summed parts rather than averaging ratios. The script ends by checking that, every month, the all-regions total equals both the sum of the districts and the fact tables.
+
+## Commission and campaigns
+
+`09_commission.sql` pays each account manager a share of the new MRR they sold, at a rate set by their achievement, then applies a collection gate:
+
+| Achievement | Rate | | Collection % | Payout |
+| --- | --- | --- | --- | --- |
+| below 70% | 0% | | below 75% | none |
+| 70% to under 100% | 30% | | 75% to under 85% | half |
+| 100% to under 120% | 50% | | 85% and above | full |
+| 120% and above | 70% | | | |
+
+Both tables live in Snowflake (`COMMISSION_TIERS`, `COMMISSION_COLLECTION_GATE`), so changing a rate means changing one row. An account manager is eligible for promotion after three months in a row at 100% or more.
+
+`10_campaign.sql` compares each campaign with the same number of months just before it. Other products over the same months act as a control, so seasonal swings that move every product are netted out of the lift.
