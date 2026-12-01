@@ -1,0 +1,4 @@
+campaign_id,campaign_name,product_code,discount_pct,before_start,start_date,end_date,campaign_months,orders_before,orders_during,order_change_pct,mrr_before,mrr_during,mrr_change_pct,upgrades_before,upgrades_during,other_orders_before,other_orders_during,other_products_change_pct,net_lift_pts,orders_with_offer,monthly_discount_given
+CMP01,Mobile Fleet Offer,CMOB,10.00,2025-03-01,2025-05-01,2025-06-30,2,248,308,24.2,12599500.00,13703850.00,8.8,0,0,672,626,-6.8,31.0,308,1522650.00
+CMP02,Business TV Season,BTV,15.00,2025-09-01,2025-11-01,2025-12-31,2,255,331,29.8,1011000.00,1178950.00,16.6,0,0,672,755,12.4,17.4,331,208050.00
+CMP03,Fibre Upgrade,BFIB,20.00,2026-07-01,2026-09-01,2026-10-31,2,260,331,27.3,4247500.00,4277600.00,0.7,36,98,700,793,13.3,14.0,331,1069400.00

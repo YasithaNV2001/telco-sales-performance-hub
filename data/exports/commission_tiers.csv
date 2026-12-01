@@ -1,0 +1,5 @@
+tier_name,min_achievement_pct,rate_pct
+Below 70%,0.0,0.0
+70% to under 100%,70.0,30.0
+100% to under 120%,100.0,50.0
+120% and above,120.0,70.0

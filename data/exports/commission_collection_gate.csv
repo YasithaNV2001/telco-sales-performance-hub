@@ -1,0 +1,4 @@
+gate_name,min_collection_pct,payout_pct
+Below 75%: withheld,0.0,0.0
+75% to under 85%: half,75.0,50.0
+85% and above: full,85.0,100.0
