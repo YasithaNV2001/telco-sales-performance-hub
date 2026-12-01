@@ -14,6 +14,7 @@ SQL for the `TELCO_DB` warehouse, numbered in the order it runs. Run each script
 | `08_kpi_views.sql` | Monthly KPIs per account manager and product, and at every level of the sales hierarchy (`GROUP BY ROLLUP`) |
 | `09_commission.sql` | Commission settings tables and `COMMISSION_MONTHLY`: one row per account manager per month |
 | `10_campaign.sql` | `CAMPAIGN_RESULTS`: each campaign against the months just before it |
+| `11_monthly_merge.sql` | Monthly update: merges one month's delivery into the marts; a second run changes nothing |
 
 In Snowsight, **Ctrl+Shift+Enter** runs the whole file; **Ctrl+Enter** runs only the statement under the cursor.
 
@@ -124,3 +125,15 @@ Every fact carries an account manager, and `DIM_ACCOUNT_MANAGER` holds the whole
 Both tables live in Snowflake (`COMMISSION_TIERS`, `COMMISSION_COLLECTION_GATE`), so changing a rate means changing one row. An account manager is eligible for promotion after three months in a row at 100% or more.
 
 `10_campaign.sql` compares each campaign with the same number of months just before it. Other products over the same months act as a control, so seasonal swings that move every product are netted out of the lift.
+
+## Monthly update
+
+A new month arrives as one folder of files. To add it:
+
+```bash
+python -m scripts.load_raw --month 2026-11
+```
+
+then set `delivery_month` in `11_monthly_merge.sql` and run it. The CLEAN views pick up the new raw rows at once. Each `MERGE` reads the month's rows from the same `SRC_` view as the full build: new keys are inserted, changed rows (a different `_ROW_HASH`) are updated, and unchanged rows are left alone. A second run reports 0 inserted and 0 updated. The KPI, commission and campaign views read the marts, so they include the new month as soon as the merge finishes.
+
+Rows are merged by the folder they arrived in, not by their date, so late-arriving rows are picked up too. October payments delivered in the November file are added to October, where they belong.

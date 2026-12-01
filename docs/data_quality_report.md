@@ -69,3 +69,12 @@ The manifest counts each defect across all 24 months. The difference from the fi
 | `support_tickets.orphan_customer_ids` | 55 | 5 | 60 | 60 |
 
 When November is loaded, the checks should find the November column on top of today's figures. That includes 487 October payments that arrive late in the November file, which `late_arriving_rows` will flag.
+
+## After the November delivery
+
+November 2026 was then loaded as a monthly update: `python -m scripts.load_raw --month 2026-11`, then [`snowflake/11_monthly_merge.sql`](../snowflake/11_monthly_merge.sql). With all 197 files in, the checks were run again:
+
+- Raw rows − removed rows = clean rows for every table: 1,207,841 − 5,386 = 1,202,455.
+- Every finding now equals the manifest total exactly: 117 and 5,269 duplicate orders and payments, 117 missing account managers, 235 day-first dates, 10,538 text amounts, 527 bad amounts, 304 district spellings and 60 unknown ticket customers.
+- `late_arriving_rows` flags the 487 October payments that arrived in the November file. They carry their real payment dates, so they count towards October, raising its on-time collection rate from 88.9% to 90.3%. October figures reported before the November delivery are therefore slightly low, which is why collection reports should be read once the following month's file is in.
+- All checks that should find nothing still return 0.

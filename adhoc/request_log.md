@@ -65,6 +65,8 @@ Two of the five are in Kurunegala, where the partner has left (AR-01), so their 
 
 **Suggested action:** focus collection calls on Eastern accounts with September and October invoices still unpaid.
 
+**Update after the November delivery:** 487 October payments arrived late, in the November file. Counted in October, where they belong, they raise Eastern's October rate from 72.3% to 74.0%, and the all-regions rate from 88.9% to 90.3%. The conclusion is unchanged: Eastern is still 16 points below every other province, and all six Eastern account managers are still below the collection gate.
+
 ### AR-05
 
 **Answered:** 2026-12-01 · **Requested by:** Marketing manager
