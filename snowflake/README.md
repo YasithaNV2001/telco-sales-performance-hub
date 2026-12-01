@@ -1,0 +1,56 @@
+# Snowflake setup
+
+SQL for the `TELCO_DB` warehouse, numbered in the order it runs. Run each script in a Snowsight worksheet with **Run all**. Every script is safe to run again.
+
+| Script | Creates |
+| --- | --- |
+| `01_setup.sql` | Spending cap, `TELCO_WH` warehouse, `TELCO_DB` database with four layers, `TELCO_DEV` role |
+| `02_service_user.sql` | `SVC_TELCO` service user with key-pair login, used by Python and Power BI |
+
+## Layers
+
+| Schema | Holds |
+| --- | --- |
+| `RAW` | Files exactly as delivered, every column as text |
+| `CLEAN` | Typed, de-duplicated and standardised tables, plus data quality results |
+| `MART` | Star schema and KPI views for reporting |
+| `ML` | Model scores and forecasts written back from Python |
+
+## Access
+
+```text
+ACCOUNTADMIN ── SYSADMIN ── TELCO_DEV ──┬── your login (daily work in Snowsight)
+                                         └── SVC_TELCO (scripts and Power BI, key pair only)
+```
+
+`TELCO_DEV` creates and owns every table and view inside the four layers, but it cannot drop the database or a schema, or add new schemas. The admin roles are used only for setup.
+
+## Cost guards
+
+- A 50-credit cap on the whole account: an email at 75%, warehouses suspend at 100%, and running queries stop at 110%.
+- `TELCO_WH` is X-Small (1 credit per running hour), pauses after 60 seconds idle, and cancels any query that runs longer than 30 minutes.
+
+## Key pair for SVC_TELCO
+
+Run in Git Bash. The keys go in your user folder, outside the repo. The passphrase is typed without being shown and never lands in the shell history.
+
+```bash
+mkdir -p ~/.snowflake_keys && cd ~/.snowflake_keys
+read -rs -p "New key passphrase: " KEY_PASS && echo && export KEY_PASS
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -aes-256-cbc -pass env:KEY_PASS -out rsa_key.p8
+openssl pkey -in rsa_key.p8 -passin env:KEY_PASS -pubout -out rsa_key.pub
+unset KEY_PASS
+grep -v "PUBLIC KEY" rsa_key.pub | tr -d '\r\n' | clip
+```
+
+The last line copies the public key body to the clipboard, ready to paste into `02_service_user.sql`.
+
+## Connecting from Python
+
+Copy `.env.example` to `.env`, fill in the values, then run from the project root:
+
+```bash
+python -m scripts.test_connection
+```
+
+It prints the session's user, role, warehouse and database, and checks each against `.env`. If login fails, compare the key fingerprint it prints with `RSA_PUBLIC_KEY_FP` from `DESC USER SVC_TELCO`.
