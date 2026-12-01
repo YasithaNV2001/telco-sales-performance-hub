@@ -34,6 +34,9 @@ ALTER ACCOUNT SET RESOURCE_MONITOR = TELCO_MONITOR;
 -- The trial's default warehouse idles for 10 minutes before pausing; make it 60 s.
 ALTER WAREHOUSE IF EXISTS COMPUTE_WH SET AUTO_SUSPEND = 60;
 
+-- Show times in Sri Lanka time; Snowflake's default is America/Los_Angeles.
+ALTER ACCOUNT SET TIMEZONE = 'Asia/Colombo';
+
 
 -- 2. Working role (USERADMIN) ------------------------------------------------
 USE ROLE USERADMIN;

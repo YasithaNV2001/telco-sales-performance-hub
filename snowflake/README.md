@@ -8,6 +8,8 @@ SQL for the `TELCO_DB` warehouse, numbered in the order it runs. Run each script
 | `02_service_user.sql` | `SVC_TELCO` service user with key-pair login, used by Python and Power BI |
 | `03_raw_objects.sql` | CSV and JSON file formats, the `RAW.LANDING` stage, one raw table per file type, and `RAW.MANIFEST` |
 | `04_raw_reconcile.sql` | `RAW.LOAD_RECONCILIATION` view: every delivered file's row count compared with the manifest |
+| `05_clean.sql` | `CLEAN.DISTRICT_NAME_MAP` and 13 typed, de-duplicated views with the same names as the raw tables |
+| `06_dq_checks.sql` | `CLEAN.DQ_RESULTS`: one row per data quality check per run, and a per-table row reconciliation |
 
 In Snowsight, **Ctrl+Shift+Enter** runs the whole file; **Ctrl+Enter** runs only the statement under the cursor.
 
@@ -71,3 +73,9 @@ python -m scripts.load_raw --month 2026-11   # the held-back month, loaded later
 Before uploading, the loader checks every file against the manifest (file names, SHA-256 and the field count of every row) and every header against its raw table. It then uploads each month folder to `@RAW.LANDING` and runs one `COPY INTO` per table. Snowflake remembers which files each table has loaded, so running the loader again loads nothing twice.
 
 Raw tables store every value as text, exactly as delivered, plus three audit columns: `_SOURCE_FILE`, `_FILE_ROW` and `_LOADED_AT`. Then run `04_raw_reconcile.sql`: every table should show `OK`.
+
+## Cleaning and data quality
+
+`05_clean.sql` builds the CLEAN layer as views over RAW, so it always reflects the latest load without a refresh step. The views convert types, read both date formats, turn text amounts into numbers, map district spellings to codes, fill missing account managers from the customer record and keep one row per key. Rows with problems that can't be fixed are kept and flagged (`IS_BAD_AMOUNT`, `IS_LATE_ARRIVING`, `IS_ORPHAN_CUSTOMER`), so reports decide whether to exclude them.
+
+`06_dq_checks.sql` runs the named checks and appends the results to `CLEAN.DQ_RESULTS`. Its last query shows, for every table, raw rows − removed rows = clean rows. The results of the first run are explained in [docs/data_quality_report.md](../docs/data_quality_report.md).
