@@ -11,6 +11,7 @@ SQL for the `TELCO_DB` warehouse, numbered in the order it runs. Run each script
 | `05_clean.sql` | `CLEAN.DISTRICT_NAME_MAP` and 13 typed, de-duplicated views with the same names as the raw tables |
 | `06_dq_checks.sql` | `CLEAN.DQ_RESULTS`: one row per data quality check per run, and a per-table row reconciliation |
 | `07_marts.sql` | The MART star schema: 7 dimensions and 6 facts, built in full from CLEAN |
+| `08_kpi_views.sql` | Monthly KPIs per account manager and product, and at every level of the sales hierarchy (`GROUP BY ROLLUP`) |
 
 In Snowsight, **Ctrl+Shift+Enter** runs the whole file; **Ctrl+Enter** runs only the statement under the cursor.
 
@@ -90,3 +91,19 @@ Raw tables store every value as text, exactly as delivered, plus three audit col
 | `DIM_DATE`, `DIM_GEOGRAPHY`, `DIM_CHANNEL_PARTNER`, `DIM_ACCOUNT_MANAGER`, `DIM_CUSTOMER`, `DIM_PRODUCT`, `DIM_CAMPAIGN` | `FACT_SALES_ORDERS` (order), `FACT_TARGETS` (account manager × product × month), `FACT_INVOICES` (subscription × month), `FACT_PAYMENTS` (payment), `FACT_DISCONNECTIONS` (ended subscription), `FACT_SUPPORT_TICKETS` (ticket) |
 
 Every fact carries an account manager, and `DIM_ACCOUNT_MANAGER` holds the whole sales hierarchy (province → district → channel partner → account manager), so every measure rolls up the same way. Tables that grow each month are built from `SRC_` views; the monthly update merges a new month from the same views, so the full build and the update can't drift apart.
+
+## KPIs
+
+`08_kpi_views.sql` defines the KPIs once, in SQL:
+
+| KPI | Definition |
+| --- | --- |
+| Sales | Orders booked in the month, and their new monthly recurring revenue (MRR) |
+| Achievement % | Orders ÷ target orders |
+| Revenue | Amount invoiced in the month |
+| Collection % | Payments for the month's invoices received by the due date ÷ revenue |
+| Active base | Subscriptions invoiced in the month |
+| Churn rate % | Disconnections in the month ÷ active base |
+| Productivity | Orders per account manager |
+
+`KPI_HIERARCHY_MONTH` produces every level (account manager, partner, district, province, all regions) from one `GROUP BY ROLLUP`, computing each ratio from summed parts rather than averaging ratios. The script ends by checking that, every month, the all-regions total equals both the sum of the districts and the fact tables.
