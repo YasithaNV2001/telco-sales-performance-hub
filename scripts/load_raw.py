@@ -231,8 +231,9 @@ def main() -> int:
         folders = select_folders(manifest["files"], args)
         n_files = sum(len(paths) for paths in folders.values())
         months = [folder for folder in folders if folder != REFERENCE_FOLDER]
-        print(f"Checking {n_files} files: reference + {len(months)} months "
-              f"({months[0]} to {months[-1]})")
+        span = months[0] if len(months) == 1 else f"{months[0]} to {months[-1]}"
+        print(f"Checking {n_files} files: reference + {len(months)} "
+              f"month{'s' if len(months) != 1 else ''} ({span})")
         headers = check_files(folders, manifest["files"])
         print("  ok: names, SHA-256, field counts")
 

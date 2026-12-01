@@ -10,6 +10,11 @@ SQL for the `TELCO_DB` warehouse, numbered in the order it runs. Run each script
 | `04_raw_reconcile.sql` | `RAW.LOAD_RECONCILIATION` view: every delivered file's row count compared with the manifest |
 | `05_clean.sql` | `CLEAN.DISTRICT_NAME_MAP` and 13 typed, de-duplicated views with the same names as the raw tables |
 | `06_dq_checks.sql` | `CLEAN.DQ_RESULTS`: one row per data quality check per run, and a per-table row reconciliation |
+| `07_marts.sql` | The MART star schema: 7 dimensions and 6 facts, built in full from CLEAN |
+| `08_kpi_views.sql` | Monthly KPIs per account manager and product, and at every level of the sales hierarchy (`GROUP BY ROLLUP`) |
+| `09_commission.sql` | Commission settings tables and `COMMISSION_MONTHLY`: one row per account manager per month |
+| `10_campaign.sql` | `CAMPAIGN_RESULTS`: each campaign against the months just before it |
+| `11_monthly_merge.sql` | Monthly update: merges one month's delivery into the marts; a second run changes nothing |
 
 In Snowsight, **Ctrl+Shift+Enter** runs the whole file; **Ctrl+Enter** runs only the statement under the cursor.
 
@@ -79,3 +84,56 @@ Raw tables store every value as text, exactly as delivered, plus three audit col
 `05_clean.sql` builds the CLEAN layer as views over RAW, so it always reflects the latest load without a refresh step. The views convert types, read both date formats, turn text amounts into numbers, map district spellings to codes, fill missing account managers from the customer record and keep one row per key. Rows with problems that can't be fixed are kept and flagged (`IS_BAD_AMOUNT`, `IS_LATE_ARRIVING`, `IS_ORPHAN_CUSTOMER`), so reports decide whether to exclude them.
 
 `06_dq_checks.sql` runs the named checks and appends the results to `CLEAN.DQ_RESULTS`. Its last query shows, for every table, raw rows − removed rows = clean rows. The results of the first run are explained in [docs/data_quality_report.md](../docs/data_quality_report.md).
+
+## Star schema
+
+`07_marts.sql` builds the MART layer that Power BI, Excel and the notebooks read:
+
+| Dimensions | Facts (grain) |
+| --- | --- |
+| `DIM_DATE`, `DIM_GEOGRAPHY`, `DIM_CHANNEL_PARTNER`, `DIM_ACCOUNT_MANAGER`, `DIM_CUSTOMER`, `DIM_PRODUCT`, `DIM_CAMPAIGN` | `FACT_SALES_ORDERS` (order), `FACT_TARGETS` (account manager × product × month), `FACT_INVOICES` (subscription × month), `FACT_PAYMENTS` (payment), `FACT_DISCONNECTIONS` (ended subscription), `FACT_SUPPORT_TICKETS` (ticket) |
+
+Every fact carries an account manager, and `DIM_ACCOUNT_MANAGER` holds the whole sales hierarchy (province → district → channel partner → account manager), so every measure rolls up the same way. Tables that grow each month are built from `SRC_` views; the monthly update merges a new month from the same views, so the full build and the update can't drift apart.
+
+## KPIs
+
+`08_kpi_views.sql` defines the KPIs once, in SQL:
+
+| KPI | Definition |
+| --- | --- |
+| Sales | Orders booked in the month, and their new monthly recurring revenue (MRR) |
+| Achievement % | Orders ÷ target orders |
+| Revenue | Amount invoiced in the month |
+| Collection % | Payments for the month's invoices received by the due date ÷ revenue |
+| Active base | Subscriptions invoiced in the month |
+| Churn rate % | Disconnections in the month ÷ active base |
+| Productivity | Orders per account manager |
+
+`KPI_HIERARCHY_MONTH` produces every level (account manager, partner, district, province, all regions) from one `GROUP BY ROLLUP`, computing each ratio from summed parts rather than averaging ratios. The script ends by checking that, every month, the all-regions total equals both the sum of the districts and the fact tables.
+
+## Commission and campaigns
+
+`09_commission.sql` pays each account manager a share of the new MRR they sold, at a rate set by their achievement, then applies a collection gate:
+
+| Achievement | Rate | | Collection % | Payout |
+| --- | --- | --- | --- | --- |
+| below 70% | 0% | | below 75% | none |
+| 70% to under 100% | 30% | | 75% to under 85% | half |
+| 100% to under 120% | 50% | | 85% and above | full |
+| 120% and above | 70% | | | |
+
+Both tables live in Snowflake (`COMMISSION_TIERS`, `COMMISSION_COLLECTION_GATE`), so changing a rate means changing one row. An account manager is eligible for promotion after three months in a row at 100% or more.
+
+`10_campaign.sql` compares each campaign with the same number of months just before it. Other products over the same months act as a control, so seasonal swings that move every product are netted out of the lift.
+
+## Monthly update
+
+A new month arrives as one folder of files. To add it:
+
+```bash
+python -m scripts.load_raw --month 2026-11
+```
+
+then set `delivery_month` in `11_monthly_merge.sql` and run it. The CLEAN views pick up the new raw rows at once. Each `MERGE` reads the month's rows from the same `SRC_` view as the full build: new keys are inserted, changed rows (a different `_ROW_HASH`) are updated, and unchanged rows are left alone. A second run reports 0 inserted and 0 updated. The KPI, commission and campaign views read the marts, so they include the new month as soon as the merge finishes.
+
+Rows are merged by the folder they arrived in, not by their date, so late-arriving rows are picked up too. October payments delivered in the November file are added to October, where they belong.
