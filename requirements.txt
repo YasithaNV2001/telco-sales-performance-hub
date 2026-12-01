@@ -8,8 +8,9 @@ numpy==2.5.5
 pyarrow==26.0.1
 openpyxl==3.1.5
 
-# Snowflake connection and settings from .env
+# Snowflake connection, key-pair loading and settings from .env
 snowflake-connector-python[pandas]==5.2.0
+cryptography==50.0.2
 python-dotenv==1.2.4
 
 # Statistics and machine learning
