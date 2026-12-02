@@ -14,7 +14,8 @@
 // How to use: in Power BI Desktop, open DAX query view, paste Part 1 and run it.
 // The result is the September-November 2026 check table. Then click "Update
 // model: Add new measures" above the DEFINE block. Part 2 needs the what-if
-// parameter "Achievement Threshold" to exist first.
+// parameter "Achievement Threshold" to exist first, and Part 3 the ML tables
+// behind the Predictions page.
 // =============================================================================
 
 // ---- Part 1 ------------------------------------------------------------------
@@ -105,3 +106,56 @@ EVALUATE
         "Share", [Share at Threshold %]
     )
 ORDER BY DIM_ACCOUNT_MANAGER[PROVINCE_NAME]
+
+
+// ---- Part 3: Predictions page ------------------------------------------------
+// Needs the ML tables CHURN_SCORES, CROSS_SELL_LIST and FORECAST_CHART in the
+// model (Import), related to DIM_ACCOUNT_MANAGER, DIM_CUSTOMER and DIM_PRODUCT.
+// They hold next month's churn scores, cross-sell list and order forecast,
+// loaded by python -m scripts.write_predictions. Run this, then "Update model".
+DEFINE
+    // Churn risk for the month ahead
+    MEASURE 'KPI'[Lines Scored] = COUNTROWS ( CHURN_SCORES )
+    MEASURE 'KPI'[High-Risk Lines] =
+        CALCULATE ( COUNTROWS ( CHURN_SCORES ), CHURN_SCORES[RISK_BAND] = "High" )
+    MEASURE 'KPI'[Expected Disconnections] = SUM ( CHURN_SCORES[CHURN_PROBABILITY] )
+    // Each line's chance of leaving times its monthly bill
+    MEASURE 'KPI'[Revenue at Risk] =
+        SUMX ( CHURN_SCORES, CHURN_SCORES[CHURN_PROBABILITY] * CHURN_SCORES[MONTHLY_BILL] )
+
+    // Cross-sell list
+    MEASURE 'KPI'[Expected Add-on Sales] = SUM ( CROSS_SELL_LIST[PURCHASE_PROBABILITY] )
+    MEASURE 'KPI'[Expected Add-on Revenue] = SUM ( CROSS_SELL_LIST[EXPECTED_MRR] )
+
+    // Order forecast: history and the next three months
+    MEASURE 'KPI'[Actual Orders] = SUM ( FORECAST_CHART[ACTUAL_ORDERS] )
+    MEASURE 'KPI'[Forecast Orders] = SUM ( FORECAST_CHART[FORECAST_ORDERS] )
+    MEASURE 'KPI'[Forecast Low] = SUM ( FORECAST_CHART[LOWER_80] )
+    MEASURE 'KPI'[Forecast High] = SUM ( FORECAST_CHART[UPPER_80] )
+    // The first month with no actual orders yet is the month being forecast
+    MEASURE 'KPI'[Next Month Forecast] =
+        // (NEXTMONTH is a DAX function, so the variable needs another name)
+        VAR FirstForecastMonth =
+            CALCULATE (
+                MIN ( FORECAST_CHART[MONTH] ),
+                REMOVEFILTERS ( FORECAST_CHART ),
+                ISBLANK ( FORECAST_CHART[ACTUAL_ORDERS] )
+            )
+        RETURN
+            CALCULATE (
+                [Forecast Orders],
+                REMOVEFILTERS ( FORECAST_CHART[MONTH] ),
+                FORECAST_CHART[MONTH] = FirstForecastMonth
+            )
+
+// Check: compare with the same totals in Snowflake's ML tables
+EVALUATE
+    ROW (
+        "Lines scored", [Lines Scored],
+        "High-risk lines", [High-Risk Lines],
+        "Expected disconnections", [Expected Disconnections],
+        "Revenue at risk", [Revenue at Risk],
+        "Expected add-on sales", [Expected Add-on Sales],
+        "Expected add-on revenue", [Expected Add-on Revenue],
+        "Next month forecast", [Next Month Forecast]
+    )

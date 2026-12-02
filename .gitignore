@@ -40,3 +40,10 @@ Desktop.ini
 # ------------------------------------------------------------------
 ~$*
 *.tmp
+
+# ------------------------------------------------------------------
+# Analysis: local copies of Snowflake tables and downloaded public data
+# ------------------------------------------------------------------
+data/cache/
+data/external/
+data/predictions/
