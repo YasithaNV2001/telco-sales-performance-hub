@@ -54,7 +54,7 @@ def mark_event(ax: plt.Axes, day: str, text: str) -> None:
 def label_line_end(ax: plt.Axes, series: pd.Series, text: str, colour: str, dy: float = 0) -> None:
     """Name a line at its last point, so identity does not depend on colour."""
     ax.annotate(text, (series.index[-1], series.iloc[-1]), xytext=(6, dy), textcoords="offset points",
-                va="center", color=colour, fontsize=9, fontweight="semibold")
+                va="center", color=colour, fontsize=9, fontweight="bold")
 
 
 def millions(ax: plt.Axes, axis: str = "y") -> None:

@@ -14,6 +14,8 @@ CACHE_DIR = PROJECT_ROOT / "data" / "cache"
 BACKUP_ROOT = PROJECT_ROOT / "data" / "backup"
 # Public datasets downloaded for validation; not kept in Git.
 EXTERNAL_DIR = PROJECT_ROOT / "data" / "external"
+# Model outputs (scores, lists, forecasts) waiting to be written to Snowflake's ML schema.
+PREDICTIONS_DIR = PROJECT_ROOT / "data" / "predictions"
 
 # The data covers December 2024 to November 2026, one row per month where monthly.
 FIRST_MONTH = pd.Timestamp("2024-12-01")

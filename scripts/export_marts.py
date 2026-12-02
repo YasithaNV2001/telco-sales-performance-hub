@@ -60,7 +60,8 @@ EXPORTS: dict[str, str] = {
 # Views worth keeping besides the tables: they hold the agreed KPI and commission logic.
 BACKUP_VIEWS = ("MART.KPI_AM_PRODUCT_MONTH", "MART.KPI_HIERARCHY_MONTH",
                 "MART.COMMISSION_MONTHLY", "MART.CAMPAIGN_RESULTS")
-BACKUP_EXTRA_TABLES = ("CLEAN.DQ_RESULTS",)
+# Subscriptions hold start dates that the marts do not, and the churn model needs them.
+BACKUP_EXTRA_TABLES = ("CLEAN.DQ_RESULTS", "CLEAN.SUBSCRIPTIONS")
 
 
 class ExportError(RuntimeError):
