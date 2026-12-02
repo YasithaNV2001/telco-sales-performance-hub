@@ -1,0 +1,42 @@
+{
+  "name": "NexaTel Sales",
+  "dataColors": ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"],
+  "background": "#ffffff",
+  "foreground": "#191919",
+  "tableAccent": "#257de0",
+  "good": "#008a17",
+  "neutral": "#f2a600",
+  "bad": "#ec4647",
+  "maximum": "#257de0",
+  "center": "#d9d9d9",
+  "minimum": "#f47230",
+  "textClasses": {
+    "callout": { "fontSize": 24, "fontFace": "Segoe UI Semibold", "color": "#191919" },
+    "title": { "fontSize": 11, "fontFace": "Segoe UI Semibold", "color": "#191919" },
+    "header": { "fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#191919" },
+    "label": { "fontSize": 10, "fontFace": "Segoe UI", "color": "#333333" }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#f3f4f6" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#e5e7eb" } }, "transparency": 0 }]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#ffffff" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#e5e7eb" } }, "radius": 8 }],
+        "dropShadow": [{ "show": false }],
+        "title": [{ "fontSize": 12, "fontColor": { "solid": { "color": "#191919" } }, "bold": true }],
+        "subTitle": [{ "show": false }]
+      }
+    },
+    "textbox": {
+      "*": {
+        "background": [{ "show": false }],
+        "border": [{ "show": false }]
+      }
+    }
+  }
+}
