@@ -15,6 +15,7 @@ SQL for the `TELCO_DB` warehouse, numbered in the order it runs. Run each script
 | `09_commission.sql` | Commission settings tables and `COMMISSION_MONTHLY`: one row per account manager per month |
 | `10_campaign.sql` | `CAMPAIGN_RESULTS`: each campaign against the months just before it |
 | `11_monthly_merge.sql` | Monthly update: merges one month's delivery into the marts; a second run changes nothing |
+| `12_ml_tables.sql` | `ML` tables for churn scores, the cross-sell list and the sales forecast, a load log, and the `FORECAST_CHART` view |
 
 In Snowsight, **Ctrl+Shift+Enter** runs the whole file; **Ctrl+Enter** runs only the statement under the cursor.
 
@@ -137,3 +138,23 @@ python -m scripts.load_raw --month 2026-11
 then set `delivery_month` in `11_monthly_merge.sql` and run it. The CLEAN views pick up the new raw rows at once. Each `MERGE` reads the month's rows from the same `SRC_` view as the full build: new keys are inserted, changed rows (a different `_ROW_HASH`) are updated, and unchanged rows are left alone. A second run reports 0 inserted and 0 updated. The KPI, commission and campaign views read the marts, so they include the new month as soon as the merge finishes.
 
 Rows are merged by the folder they arrived in, not by their date, so late-arriving rows are picked up too. October payments delivered in the November file are added to October, where they belong.
+
+## Model results
+
+The analysis notebooks (see [notebooks/README.md](../notebooks/README.md)) save next month's results to `data/predictions/`. After `12_ml_tables.sql`, load them with:
+
+```bash
+python -m scripts.write_predictions --check   # check the files only
+python -m scripts.write_predictions           # check, then load
+```
+
+Before connecting, the loader checks each file: the expected columns, no empty values, no duplicate keys, probabilities between 0 and 1, and a single score month. Each file then replaces its month's rows in one transaction (delete, insert, log, commit), so loading the same files twice leaves the tables unchanged. Every load is logged in `ML.MODEL_RUNS` with the file's SHA-256, and the rows are counted again before the run reports success.
+
+| Table | One row per |
+| --- | --- |
+| `CHURN_SCORES` | Live subscription: chance of disconnection next month, risk band, main reason and monthly bill |
+| `CROSS_SELL_LIST` | Broadband account and product it does not hold: chance of buying, expected monthly revenue, rank in the account manager's book |
+| `SALES_FORECAST` | Product and month ahead, with an 80% range |
+| `MODEL_RUNS` | Load: table, month, rows and file fingerprint |
+
+`FORECAST_CHART` puts actual and forecast orders side by side for the Power BI line chart.
