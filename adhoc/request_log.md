@@ -1,6 +1,6 @@
 # Ad-hoc request log
 
-Questions from the sales and finance teams, answered from the MART layer with data from December 2024 to October 2026. Each request's SQL is in [queries.sql](queries.sql) under the same ID. All data is simulated.
+Questions from the sales and finance teams, answered from the MART layer and, from AR-11 on, from the model results in the ML schema. AR-01 to AR-10 used data to October 2026; AR-11 to AR-14 use data to November 2026. Each request's SQL is in [queries.sql](queries.sql) under the same ID. All data is simulated.
 
 | ID | Requested by | Topic |
 | --- | --- | --- |
@@ -14,6 +14,10 @@ Questions from the sales and finance teams, answered from the MART layer with da
 | [AR-08](#ar-08) | Finance director | Revenue, October against last year |
 | [AR-09](#ar-09) | Commercial planning manager | Order targets met, revenue targets missed |
 | [AR-10](#ar-10) | Sales operations | Promotion review list |
+| [AR-11](#ar-11) | Head of Sales | Who is likely to leave in December |
+| [AR-12](#ar-12) | Regional manager, Southern | Falls hidden inside a growing province |
+| [AR-13](#ar-13) | Commercial planning manager | Orders to plan for December to February |
+| [AR-14](#ar-14) | Sales operations | Cross-sell call lists |
 
 ---
 
@@ -158,3 +162,60 @@ Wireless broadband is flat: the January price rise added revenue, but customers 
 | AM57 Madhavi Wanigasekara | Ratnapura | 114% | 129% | 300% |
 
 AM33's October commission was halved by the collection gate (81.6% collected), so the review should cover collections as well as sales.
+
+### AR-11
+
+**Answered:** 2026-12-02 · **Requested by:** Head of Sales
+
+**Question:** Which customers are most likely to leave in December, and what is at stake?
+
+**Answer:** The churn model (notebook 03) scored all 25,073 live lines. It expects about 241 disconnections in December, close to November's 254, putting LKR 3.15m of monthly revenue at risk.
+
+| Risk band | Lines | Share of expected disconnections | Monthly revenue at risk (LKR) |
+| --- | ---: | ---: | ---: |
+| High (riskiest 10%) | 2,507 | 27% | 493,335 |
+| Medium (next 20%) | 5,014 | 29% | 510,970 |
+| Low | 17,552 | 43% | 2,145,096 |
+
+The high band is mostly month-to-month contracts (1,545 lines) and micro businesses (390), plus fibre lines in Galle (252) and Matara (159), where a rival offer is running. These are many small lines, so the high band holds over a quarter of the expected losses but only 16% of the revenue at risk. Most of the money sits in large Corporate Mobile accounts with a low chance of leaving but very large bills: the 100 lines with the most revenue at risk hold 9% of it, and 93 of them are mobile fleets.
+
+**Suggested action:** two lists, two owners. Account managers call the high band, starting with Galle and Matara fibre (Power BI, Predictions page). Key-account managers review the 100 mobile fleets with the most revenue at risk, whatever their band.
+
+### AR-12
+
+**Answered:** 2026-12-02 · **Requested by:** Regional manager, Southern
+
+**Question:** Southern revenue keeps growing. Is anything going wrong underneath?
+
+**Answer:** Yes. Comparing average monthly revenue in September to November with June to August, Southern Province grew by LKR 2.67m a month: Galle +1.31m, Matara +0.95m, Hambantota +0.41m. Inside that growth, fibre is falling in both districts named in AR-03: Galle fibre −310k a month and Matara fibre −115k, covered by strong Corporate Mobile growth (+1.47m and +0.92m). The revenue bridge in notebook 02 shows why: fibre lines lost in the two districts rose from about 4 to 25 a month after the rival offer arrived in August, and new fibre sales roughly halved.
+
+**Suggested action:** report Southern by district and product, not only in total, until fibre stabilises, and run the retention calls in AR-11.
+
+### AR-13
+
+**Answered:** 2026-12-02 · **Requested by:** Commercial planning manager
+
+**Question:** How many orders should we plan for, December 2026 to February 2027?
+
+**Answer:** About 578 orders in December, 507 in January and 480 in February, close to the same months a year earlier (578, 519 and 437). By product, with 80% ranges:
+
+| Product | December | January | February |
+| --- | ---: | ---: | ---: |
+| Business Fibre | 150 (111–186) | 131 (99–163) | 124 (93–155) |
+| Business TV | 161 (104–211) | 141 (93–189) | 134 (87–184) |
+| Business Wireless Broadband | 113 (76–146) | 100 (67–132) | 95 (61–133) |
+| Corporate Mobile | 155 (114–191) | 135 (102–168) | 127 (96–158) |
+
+The forecast (Holt-Winters, notebook 05) was about 12% off one month ahead in testing, against 15% for "same month last year". The ranges are for each product; adding them up overstates the range for the total. No campaigns are planned for these months; any new campaign would lift its product above this forecast.
+
+### AR-14
+
+**Answered:** 2026-12-02 · **Requested by:** Sales operations
+
+**Question:** Which broadband customers should each account manager offer TV or mobile first?
+
+**Answer:** Every account manager now has a ranked list in the ML schema (notebook 04): 12,454 broadband accounts and products they do not have yet, with about 196 add-on sales expected in December, worth LKR 2.29m a month. The query lists each account manager's top three, 180 calls in all.
+
+All 180 top calls are Corporate Mobile. The data cannot tell which customer in a book will buy next month (the model ranks no better than chance within one account manager's customers), but it can tell what a sale is worth: a mobile add-on for a corporate customer is worth about 40 times one for a micro business. So each list is ranked by expected value, the chance of buying times the typical revenue of that sale. Across books, take-up depends mainly on the account manager: the best convert eligible accounts about four times as often as the weakest.
+
+**Suggested action:** work the lists in value order, and pair account managers with low take-up with the strongest ones for their December calls.
