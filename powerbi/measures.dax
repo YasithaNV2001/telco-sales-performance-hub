@@ -1,0 +1,107 @@
+// =============================================================================
+// measures.dax: the report's DAX measures
+//
+// The same KPI definitions as snowflake/08_kpi_views.sql, so every number in
+// the report can be checked against Snowflake:
+//   Achievement %   orders / target orders
+//   Collection %    payments received by the due date / amount invoiced,
+//                   counted in the invoice month (FACT_PAYMENTS is related to
+//                   the calendar on INVOICE_DATE); bad amounts count as zero
+//   Churn rate %    disconnections / subscriptions invoiced in the month
+// Ratios use DIVIDE over summed parts, so they are right at every level.
+//
+// The measures live in their own table, KPI ("Measures" is a reserved name).
+// How to use: in Power BI Desktop, open DAX query view, paste Part 1 and run it.
+// The result is the September-November 2026 check table. Then click "Update
+// model: Add new measures" above the DEFINE block. Part 2 needs the what-if
+// parameter "Achievement Threshold" to exist first.
+// =============================================================================
+
+// ---- Part 1 ------------------------------------------------------------------
+DEFINE
+    // Sales against target
+    MEASURE 'KPI'[Sales Units] = COUNTROWS ( FACT_SALES_ORDERS )
+    MEASURE 'KPI'[Sales MRR] = SUM ( FACT_SALES_ORDERS[MRR] )
+    MEASURE 'KPI'[Upgrade Orders] = CALCULATE ( [Sales Units], FACT_SALES_ORDERS[ORDER_TYPE] = "Upgrade" )
+    MEASURE 'KPI'[Target Units] = SUM ( FACT_TARGETS[TARGET_UNITS] )
+    MEASURE 'KPI'[Target MRR] = SUM ( FACT_TARGETS[TARGET_MRR] )
+    MEASURE 'KPI'[Achievement %] = DIVIDE ( [Sales Units], [Target Units] )
+    MEASURE 'KPI'[MRR Achievement %] = DIVIDE ( [Sales MRR], [Target MRR] )
+
+    // Billing and collections
+    MEASURE 'KPI'[Revenue] = SUM ( FACT_INVOICES[AMOUNT] )
+    MEASURE 'KPI'[Collected] =
+        CALCULATE ( SUM ( FACT_PAYMENTS[COLLECTED_AMOUNT] ), FACT_PAYMENTS[IS_ON_TIME] = TRUE () )
+    MEASURE 'KPI'[Collection %] = DIVIDE ( [Collected], [Revenue] )
+
+    // Active base and churn
+    MEASURE 'KPI'[Active Base] = COUNTROWS ( FACT_INVOICES )
+    MEASURE 'KPI'[Disconnections] = COUNTROWS ( FACT_DISCONNECTIONS )
+    MEASURE 'KPI'[Churn Rate %] = DIVIDE ( [Disconnections], [Active Base] )
+
+    // Productivity: every account manager has a target every month
+    MEASURE 'KPI'[Account Managers] = DISTINCTCOUNT ( FACT_TARGETS[ACCOUNT_MANAGER_ID] )
+    MEASURE 'KPI'[Orders per Account Manager] = DIVIDE ( [Sales Units], [Account Managers] )
+
+    // Time intelligence (DIM_DATE is marked as the date table)
+    MEASURE 'KPI'[Sales Units MTD] = TOTALMTD ( [Sales Units], DIM_DATE[CALENDAR_DATE] )
+    MEASURE 'KPI'[Sales Units LY] =
+        CALCULATE ( [Sales Units], SAMEPERIODLASTYEAR ( DIM_DATE[CALENDAR_DATE] ) )
+    MEASURE 'KPI'[Sales Units YoY %] =
+        DIVIDE ( [Sales Units] - [Sales Units LY], [Sales Units LY] )
+    MEASURE 'KPI'[Revenue LY] =
+        CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( DIM_DATE[CALENDAR_DATE] ) )
+    MEASURE 'KPI'[Revenue YoY %] = DIVIDE ( [Revenue] - [Revenue LY], [Revenue LY] )
+
+    // Commission, calculated in Snowflake (09_commission.sql)
+    MEASURE 'KPI'[Commission] = SUM ( COMMISSION_MONTHLY[COMMISSION] )
+    MEASURE 'KPI'[Commission Before Gate] = SUM ( COMMISSION_MONTHLY[COMMISSION_BEFORE_GATE] )
+    MEASURE 'KPI'[Held by Collection Gate] = [Commission Before Gate] - [Commission]
+    MEASURE 'KPI'[Promotion Eligible] =
+        CALCULATE ( COUNTROWS ( COMMISSION_MONTHLY ), COMMISSION_MONTHLY[IS_PROMOTION_ELIGIBLE] = TRUE () )
+
+// Check: compare with Snowflake's KPI_HIERARCHY_MONTH, 'All regions' rows
+EVALUATE
+    SUMMARIZECOLUMNS (
+        DIM_DATE[YEAR_MONTH],
+        TREATAS ( { "2026-09", "2026-10", "2026-11" }, DIM_DATE[YEAR_MONTH] ),
+        "Sales Units", [Sales Units],
+        "Achievement %", [Achievement %],
+        "Revenue", [Revenue],
+        "Collection %", [Collection %],
+        "Churn Rate %", [Churn Rate %],
+        "Commission", [Commission]
+    )
+ORDER BY DIM_DATE[YEAR_MONTH]
+
+
+// ---- Part 2: after creating the what-if parameter --------------------------
+// Modeling > New parameter > Numeric range: name "Achievement Threshold",
+// minimum 0.5, maximum 1.5, increment 0.05, default 1. Then run this and click
+// "Update model: Add new measures".
+DEFINE
+    // The slider's values are built by adding 0.05 repeatedly, so "1.00" is stored
+    // as 1.0000000000000004. Rounding makes an achievement of exactly 100% count.
+    MEASURE 'KPI'[Threshold] = ROUND ( [Achievement Threshold Value], 2 )
+    // Account managers in the current selection at or above the chosen achievement
+    MEASURE 'KPI'[Account Managers at Threshold] =
+        COUNTROWS (
+            FILTER (
+                VALUES ( DIM_ACCOUNT_MANAGER[ACCOUNT_MANAGER_ID] ),
+                [Achievement %] >= [Threshold]
+            )
+        )
+    MEASURE 'KPI'[Share at Threshold %] =
+        DIVIDE ( [Account Managers at Threshold], DISTINCTCOUNT ( DIM_ACCOUNT_MANAGER[ACCOUNT_MANAGER_ID] ) )
+    // Colour for conditional formatting: green at or above the threshold, red below
+    MEASURE 'KPI'[Achievement Colour] =
+        IF ( [Achievement %] >= [Threshold], "#008a17", "#ec4647" )
+
+EVALUATE
+    SUMMARIZECOLUMNS (
+        DIM_ACCOUNT_MANAGER[PROVINCE_NAME],
+        TREATAS ( { "2026-10" }, DIM_DATE[YEAR_MONTH] ),
+        "Account managers at threshold", [Account Managers at Threshold],
+        "Share", [Share at Threshold %]
+    )
+ORDER BY DIM_ACCOUNT_MANAGER[PROVINCE_NAME]

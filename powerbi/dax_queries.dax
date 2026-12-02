@@ -1,0 +1,65 @@
+// =============================================================================
+// dax_queries.dax: four saved queries for DAX query view
+//
+// Each one runs against the report's model and measures (measures.dax), and
+// each has a Snowflake counterpart, so the report can be checked at any time.
+// Paste each query into its own DAX query view tab and run it.
+// =============================================================================
+
+
+// 1. Monthly KPIs: compare with MART.KPI_HIERARCHY_MONTH, 'All regions' rows
+EVALUATE
+    SUMMARIZECOLUMNS (
+        DIM_DATE[YEAR_MONTH],
+        "Sales Units", [Sales Units],
+        "Target Units", [Target Units],
+        "Achievement %", [Achievement %],
+        "Revenue", [Revenue],
+        "Collection %", [Collection %],
+        "Churn Rate %", [Churn Rate %]
+    )
+ORDER BY DIM_DATE[YEAR_MONTH]
+
+
+// 2. The five account managers furthest below target in October 2026
+//    (request AR-02 in adhoc/request_log.md)
+EVALUATE
+    TOPN (
+        5,
+        SUMMARIZECOLUMNS (
+            DIM_ACCOUNT_MANAGER[ACCOUNT_MANAGER_ID],
+            DIM_ACCOUNT_MANAGER[ACCOUNT_MANAGER_NAME],
+            DIM_ACCOUNT_MANAGER[DISTRICT_NAME],
+            TREATAS ( { "2026-10" }, DIM_DATE[YEAR_MONTH] ),
+            "Orders", COALESCE ( [Sales Units], 0 ),
+            "Target", [Target Units],
+            "Achievement", DIVIDE ( COALESCE ( [Sales Units], 0 ), [Target Units] )
+        ),
+        [Achievement], ASC,
+        [Orders], ASC
+    )
+ORDER BY [Achievement] ASC, [Orders] ASC
+
+
+// 3. Collection % by province, August to November 2026 (request AR-04)
+EVALUATE
+    SUMMARIZECOLUMNS (
+        DIM_ACCOUNT_MANAGER[PROVINCE_NAME],
+        DIM_DATE[YEAR_MONTH],
+        TREATAS ( { "2026-08", "2026-09", "2026-10", "2026-11" }, DIM_DATE[YEAR_MONTH] ),
+        "Collection %", [Collection %]
+    )
+ORDER BY DIM_ACCOUNT_MANAGER[PROVINCE_NAME], DIM_DATE[YEAR_MONTH]
+
+
+// 4. October 2026 commission by collection gate: what the gate held back
+EVALUATE
+    SUMMARIZECOLUMNS (
+        COMMISSION_MONTHLY[GATE_NAME],
+        TREATAS ( { "2026-10" }, DIM_DATE[YEAR_MONTH] ),
+        "Account managers", COUNTROWS ( COMMISSION_MONTHLY ),
+        "Commission before gate", [Commission Before Gate],
+        "Commission paid", [Commission],
+        "Held back", [Held by Collection Gate]
+    )
+ORDER BY COMMISSION_MONTHLY[GATE_NAME]
