@@ -2,8 +2,9 @@
 -- Ad-hoc requests from the sales and finance teams
 --
 -- One query per request; the request ID matches adhoc/request_log.md, which
--- holds each question, who asked and the answer. All queries read the MART
--- layer, with data from December 2024 to October 2026.
+-- holds each question, who asked and the answer. AR-01 to AR-10 read the MART
+-- layer with data to October 2026; AR-11 to AR-14 use data to November 2026,
+-- and AR-11, AR-13 and AR-14 read the model results in the ML schema.
 --
 -- Run one query at a time in Snowsight (cursor in the query, Ctrl+Enter),
 -- as TELCO_DEV after the USE statements.
@@ -185,3 +186,64 @@ WHERE c.MONTH_START = '2026-10-01'
   AND c.IS_PROMOTION_ELIGIBLE
 GROUP BY ALL
 ORDER BY c.ACCOUNT_MANAGER_ID;
+
+
+-- AR-11 · Head of Sales
+-- "Which customers are most likely to leave in December, and what is at stake?"
+-- Reads the churn scores written to the ML schema (notebook 03, scripts/write_predictions.py).
+SELECT s.RISK_BAND,
+       COUNT(*)                                                   AS LINES,
+       ROUND(SUM(s.CHURN_PROBABILITY), 1)                         AS EXPECTED_DISCONNECTIONS,
+       ROUND(SUM(s.CHURN_PROBABILITY * s.MONTHLY_BILL), 0)        AS MONTHLY_REVENUE_AT_RISK,
+       ROUND(100 * RATIO_TO_REPORT(SUM(s.CHURN_PROBABILITY)) OVER (), 1) AS PCT_OF_EXPECTED_DISCONNECTIONS
+FROM TELCO_DB.ML.CHURN_SCORES s
+WHERE s.SCORE_MONTH = '2026-12-01'
+GROUP BY s.RISK_BAND
+ORDER BY EXPECTED_DISCONNECTIONS DESC;
+
+SELECT MAIN_REASON, COUNT(*) AS HIGH_RISK_LINES
+FROM TELCO_DB.ML.CHURN_SCORES
+WHERE SCORE_MONTH = '2026-12-01' AND RISK_BAND = 'High'
+GROUP BY MAIN_REASON
+ORDER BY HIGH_RISK_LINES DESC
+LIMIT 6;
+
+
+-- AR-12 · Regional manager, Southern
+-- "Southern revenue keeps growing. Is anything going wrong underneath?"
+-- Average monthly revenue, September-November against June-August 2026, by district and product.
+SELECT a.DISTRICT_NAME, p.PRODUCT_NAME,
+       ROUND(SUM(IFF(i.INVOICE_DATE BETWEEN '2026-09-01' AND '2026-11-01', i.AMOUNT, 0)) / 3
+           - SUM(IFF(i.INVOICE_DATE BETWEEN '2026-06-01' AND '2026-08-01', i.AMOUNT, 0)) / 3, 0)
+                                                                  AS CHANGE_IN_MONTHLY_REVENUE
+FROM FACT_INVOICES i
+JOIN DIM_ACCOUNT_MANAGER a ON a.ACCOUNT_MANAGER_ID = i.ACCOUNT_MANAGER_ID
+JOIN DIM_PRODUCT p         ON p.PRODUCT_CODE = i.PRODUCT_CODE
+WHERE a.PROVINCE_NAME = 'Southern'
+GROUP BY ROLLUP (a.DISTRICT_NAME, p.PRODUCT_NAME)
+ORDER BY a.DISTRICT_NAME NULLS LAST, CHANGE_IN_MONTHLY_REVENUE;
+
+
+-- AR-13 · Commercial planning manager
+-- "How many orders should we plan for, December 2026 to February 2027?"
+-- Reads the forecast written to the ML schema (notebook 05). Ranges are 80% intervals per product.
+SELECT f.FORECAST_MONTH, p.PRODUCT_NAME,
+       ROUND(f.FORECAST_ORDERS) AS FORECAST, ROUND(f.LOWER_80) AS LOW, ROUND(f.UPPER_80) AS HIGH,
+       f.SAME_MONTH_LAST_YEAR
+FROM TELCO_DB.ML.SALES_FORECAST f
+JOIN DIM_PRODUCT p ON p.PRODUCT_CODE = f.PRODUCT_CODE
+WHERE f.MADE_ON = (SELECT MAX(MADE_ON) FROM TELCO_DB.ML.SALES_FORECAST)
+ORDER BY f.FORECAST_MONTH, p.PRODUCT_NAME;
+
+
+-- AR-14 · Sales operations
+-- "Which broadband customers should each account manager offer TV or mobile first?"
+-- Reads the cross-sell list written to the ML schema (notebook 04): top three per account manager.
+SELECT a.ACCOUNT_MANAGER_ID, a.ACCOUNT_MANAGER_NAME, x.RANK_IN_BOOK, c.CUSTOMER_NAME, c.SEGMENT,
+       p.PRODUCT_NAME AS OFFER, ROUND(100 * x.PURCHASE_PROBABILITY, 1) AS CHANCE_PCT, x.EXPECTED_MRR
+FROM TELCO_DB.ML.CROSS_SELL_LIST x
+JOIN DIM_ACCOUNT_MANAGER a ON a.ACCOUNT_MANAGER_ID = x.ACCOUNT_MANAGER_ID
+JOIN DIM_CUSTOMER c        ON c.CUSTOMER_ID = x.CUSTOMER_ID
+JOIN DIM_PRODUCT p         ON p.PRODUCT_CODE = x.PRODUCT_CODE
+WHERE x.SCORE_MONTH = '2026-12-01' AND x.RANK_IN_BOOK <= 3
+ORDER BY a.ACCOUNT_MANAGER_ID, x.RANK_IN_BOOK;
