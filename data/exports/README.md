@@ -10,7 +10,7 @@ Rows are sorted and the files contain no timestamps, so exporting unchanged data
 
 | File | One row per | Rows | Used for |
 | --- | --- | ---: | --- |
-| `kpi_am_product_month.csv` | account manager × product × month | 5,760 | Weekly tracker; inputs to the commission calculator |
+| `kpi_am_product_month.csv` | account manager × product × month | 5,760 | Sales tracker; inputs to the commission calculator |
 | `commission_monthly.csv` | account manager × month | 1,440 | Reconciling the Excel commission against SQL |
 | `commission_tiers.csv` | commission tier | 4 | Settings sheet of the commission calculator |
 | `commission_collection_gate.csv` | collection gate step | 3 | Settings sheet of the commission calculator |
