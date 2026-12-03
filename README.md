@@ -39,15 +39,17 @@ NexaTel Lanka's enterprise division sells Business Fibre, Business Wireless Broa
 
 ### 1. Are we on target?
 
-Mostly. November 2026 closed at 556 orders against a target of 561 (99.1%), and revenue was LKR 622.6m, 13% above November 2025. The Overview page shows any month against target, with the KPI trend switchable between six measures. October, shown below, reached 107.8%.
+The Overview page shows one month against target, with a trend that switches between six measures. October 2026, shown below, was the strongest month of the two years: 605 orders against a target of 561 (107.8%), LKR 616m invoiced, 90.3% of bills paid on time and churn of 0.90%. By province, Southern reached 200% of target, while Uva (71%) and North Western (72%) were furthest behind. November, the latest month, closed at 556 orders against 561 (99.1%), with revenue 13% above November 2025.
 
-![Power BI overview](powerbi/screenshots/01_overview.png)
+![Power BI overview, October 2026](powerbi/screenshots/01_overview.png)
 
 ### 2. Where, and who, is falling behind?
 
-North Western is the weak province. Its Kurunegala channel partner left in June 2026, and the district sold 5 orders against a target of 33 in November. In Colombo, 8 of 12 account managers were behind for the month at the last weekly review. The Hierarchy page drills from province to district, partner and account manager against an adjustable threshold. Right-clicking an account manager opens their scorecard.
+The Hierarchy page drills from province to district, partner and account manager, and colours each row green or red against an adjustable threshold. In October, shown below at a threshold of 100%, 34 of 60 account managers reached target. Results vary even inside Southern, the best province: in Matara, Lahiru Munasinghe reached 414% of target while Kavitha Nanayakkara was at 86%. Right-clicking an account manager opens their scorecard.
 
-![Power BI hierarchy](powerbi/screenshots/02_hierarchy.png)
+The weakest spot is a district, not a province: Kurunegala, in North Western, lost its channel partner in June 2026 and sold 9 orders against a target of 33 in October and 5 in November. The weekly review adds Colombo, where 8 of 12 account managers were behind for November at the last review.
+
+![Power BI hierarchy, October 2026](powerbi/screenshots/02_hierarchy.png)
 
 ### 3. What commission do we pay, and is it right?
 
