@@ -25,6 +25,8 @@ Each page answers one question, in the order a sales review usually runs.
 | ![Campaign](screenshots/05_campaign.png) | ![Churn and collections](screenshots/06_churn_collections.png) |
 | ![Predictions](screenshots/07_predictions.png) | |
 
+Pages with a month filter are set to October 2026; Campaign and Churn and collections show every month, and Predictions looks ahead to December. The scorecard is Malsha Weerasinghe's, the account manager used in the checks below.
+
 ## Model
 
 - **Import mode** from `TELCO_DB.MART`: 5 dimensions, 5 facts, plus the `COMMISSION_MONTHLY` and `CAMPAIGN_RESULTS` views. The Predictions page adds `CHURN_SCORES`, `CROSS_SELL_LIST` and the `FORECAST_CHART` view from `TELCO_DB.ML`. Import keeps the report fast, uses no warehouse credits while browsing, and keeps working when the Snowflake account is off.

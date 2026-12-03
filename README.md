@@ -37,23 +37,33 @@ NexaTel Lanka's enterprise division sells Business Fibre, Business Wireless Broa
 
 ## The eight questions, answered
 
+Where a report page has a month filter, the screenshots show October 2026, the latest month whose bills have all fallen due. They follow one account manager, Malsha Weerasinghe in Hambantota, from the sales hierarchy to her scorecard and her commission statement.
+
 ### 1. Are we on target?
 
-Mostly. November 2026 closed at 556 orders against a target of 561 (99.1%), and revenue was LKR 622.6m, 13% above November 2025. The Overview page shows any month against target, with the KPI trend switchable between six measures. October, shown below, reached 107.8%.
+The Overview page shows one month against target, with a trend that switches between six measures. October 2026, shown below, was the strongest month of the two years: 605 orders against a target of 561 (107.8%), LKR 616m invoiced, 90.3% of bills paid on time and churn of 0.90%. By province, Southern reached 200% of target, while Uva (71%) and North Western (72%) were furthest behind. November, the latest month, closed at 556 orders against 561 (99.1%), with revenue 13% above November 2025.
 
-![Power BI overview](powerbi/screenshots/01_overview.png)
+![Power BI overview, October 2026](powerbi/screenshots/01_overview.png)
 
 ### 2. Where, and who, is falling behind?
 
-North Western is the weak province. Its Kurunegala channel partner left in June 2026, and the district sold 5 orders against a target of 33 in November. In Colombo, 8 of 12 account managers were behind for the month at the last weekly review. The Hierarchy page drills from province to district, partner and account manager against an adjustable threshold. Right-clicking an account manager opens their scorecard.
+The Hierarchy page drills from province to district, partner and account manager, and colours each row green or red against an adjustable threshold. In October, shown below at a threshold of 100%, 34 of 60 account managers (57%) reached target. Results vary even inside Southern, the best province. At Matara's partner, Pinnacle Networks, Lahiru Munasinghe reached 414% of target while Kavitha Nanayakkara was at 86%. Hambantota, where Malsha Weerasinghe is the only account manager, sold 11 orders against a target of 7 (157%).
 
-![Power BI hierarchy](powerbi/screenshots/02_hierarchy.png)
+![Power BI hierarchy, October 2026](powerbi/screenshots/02_hierarchy.png)
+
+Right-clicking an account manager opens their scorecard. Over the two years, Malsha reached 117% of target and qualified for promotion review in 8 months. She fell below 70% of target in only two months, but late payments by her customers halved her commission in 14 of the 24.
+
+![Account manager scorecard for Malsha Weerasinghe](powerbi/screenshots/03_am_scorecard.png)
+
+The weakest spot is a district, not a province: Kurunegala, in North Western, lost its channel partner in June 2026 and sold 9 orders against a target of 33 in October and 5 in November. The weekly review adds Colombo, where 8 of 12 account managers were behind for November at the last review.
 
 ### 3. What commission do we pay, and is it right?
 
-Account managers earn a share of the new monthly revenue they sell, at a rate set by their achievement, and the payout is cut when their customers pay late. Snowflake calculates it in SQL. An Excel workbook recalculates it independently with `XLOOKUP`, `SUMIFS` and `IFS`. Both give LKR 106,424,914.25 over two years, with no difference in any of the 1,440 account-manager months.
+Account managers earn a share of the new monthly revenue they sell, at a rate set by their achievement, and the payout is cut when their customers pay late. Malsha's October shows both rules at work. At 157% of target she reached the top tier, 70% of LKR 126,620 of new monthly revenue, or LKR 88,634. But only 82.3% of her customers' bills were paid on time, so half was paid: LKR 44,317.
 
-![Excel reconciliation against SQL](excel/screenshots/02_reconcile.png)
+Snowflake calculates commission in SQL. An Excel workbook recalculates it independently with `XLOOKUP`, `SUMIFS` and `IFS`, and compares every result with SQL. Both give LKR 106,424,914.25 over two years, with no difference in any of the 1,440 account-manager months ([reconciliation sheet](excel/screenshots/02_reconcile.png)).
+
+![Excel commission statement for Malsha Weerasinghe, October 2026](excel/screenshots/01_calculator.png)
 
 ### 4. Did the Fibre Upgrade campaign work?
 
